@@ -1,114 +1,241 @@
-import { useEffect } from 'react'
-import Navbar from './components/Navbar'
-import Hero from './components/Hero'
-import About from './components/About'
-import Skills from './components/Skills'
-import Projects from './components/Projects'
-import Footer from './components/Footer'
+// src/App.jsx
+import { useState, useEffect } from "react";
+import Navbar from "./components/Navbar";
+import Hero from "./components/Hero";
+import WhatIDo from "./components/WhatIDo";
+import AboutMe from "./components/AboutMe";
+import Projects from "./components/Projects";
+import Skills from "./components/Skills";
+import DevelopmentProcess from "./components/DevelopmentProcess";
+import Experience from "./components/Experience";
+import Contact from "./components/Contact";
+import Footer from "./components/Footer";
+import ResumePage from "./components/ResumePage";
+import CaseStudyModal from "./components/CaseStudyModal";
+import { PROJECTS_DATA } from "./data/portfolioData";
 
-import "./styles.css";
-import "./animations.css";
-
-// === Effects ย้ายจาก animations.js & scripts.js มาแบบ React ===
-// - smooth scroll เมื่อคลิก anchor ภายในหน้า
-// - auto reveal on scroll
-// - ripple effect บน .btn/.ripple
-// - navbar shrink/scrolled เมื่อเลื่อนจอ
 export default function App() {
+  const [currentView, setCurrentView] = useState("portfolio"); // 'portfolio' | 'resume'
+  const [activeSection, setActiveSection] = useState("hero");
+  const [activeCaseStudyProject, setActiveCaseStudyProject] = useState(null);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [showScrollTop, setShowScrollTop] = useState(false);
+
+  // Sync with initial URL hash
   useEffect(() => {
-    // smooth scroll (อ้างอิง logic เดิม) :contentReference[oaicite:9]{index=9}
-    const onClick = (e) => {
-      const a = e.target.closest('a[href^="#"]')
-      if (!a) return
-      const target = document.querySelector(a.getAttribute('href'))
-      if (target) {
-        e.preventDefault()
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' })
-      }
-    }
-    document.addEventListener('click', onClick)
-
-    // reveal on scroll (ย้ายจาก animations.js) :contentReference[oaicite:10]{index=10}
-    const els = new Set()
-    ;['section','.card','.container > *','.row > *','h1','h2','h3','.lead','p']
-      .forEach(sel => document.querySelectorAll(sel).forEach(el => els.add(el)))
-    els.forEach(el => el.classList.add('reveal'))
-    let io
-    try {
-      io = new IntersectionObserver((entries) => {
-        entries.forEach(e => {
-          if (e.isIntersecting) {
-            e.target.classList.add('is-visible')
-            io.unobserve(e.target)
-          }
-        })
-      }, { threshold: 0.15 })
-      els.forEach(el => io.observe(el))
-    } catch (_) {}
-
-    // ripple (ย้ายจาก animations.js) :contentReference[oaicite:11]{index=11}
-    const onRipple = (e) => {
-      const btn = e.target.closest('.ripple, .btn')
-      if (!btn) return
-      const rect = btn.getBoundingClientRect()
-      const circle = document.createElement('span')
-      circle.className = 'ripple-effect'
-      const size = Math.max(rect.width, rect.height)
-      circle.style.width = circle.style.height = size + 'px'
-      circle.style.left = (e.clientX - rect.left - size / 2) + 'px'
-      circle.style.top = (e.clientY - rect.top - size / 2) + 'px'
-      btn.appendChild(circle)
-      setTimeout(() => circle.remove(), 700)
-    }
-    document.addEventListener('click', onRipple, { passive: true })
-
-    // navbar scrolled (อ้างอิง scripts.js + animations.js) :contentReference[oaicite:12]{index=12} :contentReference[oaicite:13]{index=13}
-    const nav = document.querySelector('.navbar')
-    const onScroll = () => {
-      const trigger = 50
-      if (!nav) return
-      if (window.scrollY > trigger) nav.classList.add('scrolled', 'shrink')
-      else nav.classList.remove('scrolled', 'shrink')
-    }
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-
-    return () => {
-      document.removeEventListener('click', onClick)
-      document.removeEventListener('click', onRipple)
-      window.removeEventListener('scroll', onScroll)
-      io && io.disconnect()
-    }
-  }, [])
-
-  useEffect(() => {
-    const links = document.querySelectorAll('.nav-link');
-
-    links.forEach(link => {
-      link.addEventListener('click', e => {
-        e.preventDefault();
-        const targetId = link.getAttribute('href').substring(1);
-        const targetElement = document.getElementById(targetId);
-        const offset = 100;
-
-        if (targetElement) {
-          const top = targetElement.getBoundingClientRect().top + window.pageYOffset - offset;
-          window.scrollTo({ top, behavior: 'smooth' });
+    const handleHashChange = () => {
+      const hash = window.location.hash.replace("#", "");
+      if (hash === "resume") {
+        setCurrentView("resume");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        setCurrentView("portfolio");
+        if (hash) {
+          setTimeout(() => {
+            const target = document.getElementById(hash);
+            if (target) {
+              const offsetPosition = target.getBoundingClientRect().top + window.pageYOffset - 80;
+              window.scrollTo({ top: offsetPosition, behavior: "smooth" });
+            }
+          }, 100);
         }
-      });
-    });
+      }
+    };
+
+    handleHashChange();
+    window.addEventListener("hashchange", handleHashChange);
+    return () => window.removeEventListener("hashchange", handleHashChange);
   }, []);
 
+  // Intersection Observer for Scroll-Reveal Animations & Scroll Progress
+  useEffect(() => {
+    const revealElements = document.querySelectorAll(".reveal-on-scroll");
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.1,
+        rootMargin: "0px 0px -40px 0px",
+      }
+    );
+
+    revealElements.forEach((el) => revealObserver.observe(el));
+
+    // Active Section Spy & Scroll Progress Indicator
+    const sections = ["hero", "what-i-do", "about", "projects", "skills", "process", "experience", "contact"];
+    const handleScroll = () => {
+      // Calculate Scroll Progress
+      const scrollY = window.scrollY;
+      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = totalHeight > 0 ? (scrollY / totalHeight) * 100 : 0;
+      setScrollProgress(Math.min(100, Math.max(0, progress)));
+      setShowScrollTop(scrollY > 280);
+
+      // Section Spy (when in portfolio view)
+      if (currentView === "portfolio") {
+        const scrollPosition = scrollY + 120;
+        for (const sectionId of sections) {
+          const el = document.getElementById(sectionId);
+          if (el) {
+            const top = el.offsetTop;
+            const height = el.offsetHeight;
+            if (scrollPosition >= top && scrollPosition < top + height) {
+              setActiveSection(sectionId);
+              break;
+            }
+          }
+        }
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+
+    return () => {
+      revealObserver.disconnect();
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, [currentView]);
+
+  // Unified navigation handler
+  const handleNavigate = (view, targetSection = null) => {
+    if (view === "resume") {
+      setCurrentView("resume");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.location.hash = "resume";
+    } else {
+      setCurrentView("portfolio");
+      window.location.hash = targetSection || "hero";
+
+      setTimeout(() => {
+        if (targetSection) {
+          const target = document.getElementById(targetSection);
+          if (target) {
+            const offsetPosition = target.getBoundingClientRect().top + window.pageYOffset - 80;
+            window.scrollTo({ top: offsetPosition, behavior: "smooth" });
+          }
+        } else {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      }, 50);
+    }
+  };
+
+  const handleOpenCaseStudy = (projectId) => {
+    const proj = PROJECTS_DATA.find((p) => p.id === projectId);
+    if (proj) {
+      setActiveCaseStudyProject(proj);
+    }
+  };
+
+  const handleNextCaseStudy = () => {
+    if (!activeCaseStudyProject) return;
+    const currentIndex = PROJECTS_DATA.findIndex((p) => p.id === activeCaseStudyProject.id);
+    const nextIndex = (currentIndex + 1) % PROJECTS_DATA.length;
+    setActiveCaseStudyProject(PROJECTS_DATA[nextIndex]);
+  };
+
+  const handlePrevCaseStudy = () => {
+    if (!activeCaseStudyProject) return;
+    const currentIndex = PROJECTS_DATA.findIndex((p) => p.id === activeCaseStudyProject.id);
+    const prevIndex = (currentIndex - 1 + PROJECTS_DATA.length) % PROJECTS_DATA.length;
+    setActiveCaseStudyProject(PROJECTS_DATA[prevIndex]);
+  };
+
   return (
-    <>
-      <Navbar />
-      <main className="flex-shrink-0">
-        <Hero />
-        <About />
-        <Skills />
-        <Projects />
+    <div className="portfolio-app-root">
+      {/* 00. Top Reading / Scroll Progress Bar */}
+      <div
+        className="scroll-progress-bar"
+        style={{ width: `${scrollProgress}%` }}
+        aria-hidden="true"
+      />
+
+      {/* 01. Sticky Glassmorphic Navbar */}
+      <Navbar
+        activeSection={activeSection}
+        currentView={currentView}
+        onNavigate={handleNavigate}
+      />
+
+      <main>
+        {currentView === "resume" ? (
+          /* Dedicated Resume Page */
+          <ResumePage
+            onOpenCaseStudy={handleOpenCaseStudy}
+            onNavigateToSection={(sectionId) => handleNavigate("portfolio", sectionId)}
+          />
+        ) : (
+          /* Main Portfolio Sections */
+          <>
+            {/* 02. Hero Section */}
+            <Hero />
+
+            {/* 03. What I Do */}
+            <WhatIDo />
+
+            {/* 04. About Me */}
+            <AboutMe />
+
+            {/* 05. My Projects */}
+            <Projects />
+
+            {/* 06. Skills & Technologies */}
+            <Skills />
+
+            {/* 07. Development Process */}
+            <DevelopmentProcess />
+
+            {/* 08. Experience Timeline */}
+            <Experience />
+
+            {/* 09. Contact Section */}
+            <Contact />
+          </>
+        )}
       </main>
-      <Footer />
-    </>
-  )
+
+      {/* 10. Footer */}
+      <Footer onNavigate={handleNavigate} />
+
+      {/* 11. Floating Back-to-Top Button with Circular Progress */}
+      {showScrollTop && (
+        <button
+          className="scroll-to-top-btn"
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          aria-label="เลื่อนกลับขึ้นด้านบน"
+          title="เลื่อนกลับขึ้นด้านบน"
+        >
+          <svg className="scroll-progress-ring" viewBox="0 0 36 36">
+            <path
+              className="scroll-ring-bg"
+              d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+            />
+            <path
+              className="scroll-ring-fill"
+              strokeDasharray={`${scrollProgress}, 100`}
+              d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+            />
+          </svg>
+          <i className="bi bi-chevron-up"></i>
+        </button>
+      )}
+
+      {/* Global Case Study Modal */}
+      {activeCaseStudyProject && (
+        <CaseStudyModal
+          project={activeCaseStudyProject}
+          onClose={() => setActiveCaseStudyProject(null)}
+          onNextProject={handleNextCaseStudy}
+          onPrevProject={handlePrevCaseStudy}
+        />
+      )}
+    </div>
+  );
 }

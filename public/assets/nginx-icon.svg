@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 500" fill="none">
+  <!-- Top-Left Light Hexagon -->
+  <polygon points="145.0,35.0 179.6,55.0 179.6,95.0 145.0,115.0 110.4,95.0 110.4,55.0" fill="#78C28B" stroke="#78C28B" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Top-Right Forest Green Hexagon -->
+  <polygon points="370.0,47.0 411.6,71.0 411.6,119.0 370.0,143.0 328.4,119.0 328.4,71.0" fill="#2D6E38" stroke="#2D6E38" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Top-Right Tiny Pale Hexagon -->
+  <polygon points="430.0,128.0 447.3,138.0 447.3,158.0 430.0,168.0 412.7,158.0 412.7,138.0" fill="#96D8A6" stroke="#96D8A6" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Bottom-Left Dark Large Hexagon -->
+  <polygon points="140.0,305.0 200.6,340.0 200.6,410.0 140.0,445.0 79.4,410.0 79.4,340.0" fill="#1B4924" stroke="#1B4924" stroke-width="8" stroke-linejoin="round"/>
+
+  <!-- Bottom-Left Medium Green Hexagon -->
+  <polygon points="72.0,368.0 95.4,381.5 95.4,408.5 72.0,422.0 48.6,408.5 48.6,381.5" fill="#388548" stroke="#388548" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Bottom-Right Satellite Hexagons -->
+  <polygon points="440.0,396.0 460.8,408.0 460.8,432.0 440.0,444.0 419.2,432.0 419.2,408.0" fill="#7ECA91" stroke="#7ECA91" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="430.0,432.0 443.9,440.0 443.9,456.0 430.0,464.0 416.1,456.0 416.1,440.0" fill="#21522A" stroke="#21522A" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Main Central NGINX Hexagon (Vibrant Green) -->
+  <polygon points="260.0,95.0 389.9,170.0 389.9,320.0 260.0,395.0 130.1,320.0 130.1,170.0" fill="#439A46" stroke="#439A46" stroke-width="16" stroke-linejoin="round"/>
+
+  <!-- Bold Rounded White 'N' Letter (Centered) -->
+  <path d="M 215,315 L 215,175 L 305,315 L 305,175" 
+        fill="none" 
+        stroke="#FFFFFF" 
+        stroke-width="32" 
+        stroke-linecap="round" 
+        stroke-linejoin="round"/>
+</svg>

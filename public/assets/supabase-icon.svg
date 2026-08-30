@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <g transform="translate(14, 10) scale(0.8)">
+    <path d="M63.7 110.3c-2.9 3.6-8.6 1.6-8.7-3L54 49.5h43c6.5 0 10.1 7.7 5.7 13.2l-39 47.6z" fill="url(#sb-grad)"/>
+    <path d="M45.3 2.7c2.9-3.6 8.6 1.6 8.7 3l.3 57.8H12C5.5 63.5 2 55.8 6.3 50.3l39-47.6z" fill="#3ECF8E"/>
+  </g>
+  <defs>
+    <linearGradient id="sb-grad" x1="54" y1="55" x2="89" y2="105" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#249361"/>
+      <stop offset="1" stop-color="#3ECF8E"/>
+    </linearGradient>
+  </defs>
+</svg>

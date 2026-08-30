@@ -1,82 +1,128 @@
-import { useEffect, useState } from "react";
+// src/components/Navbar.jsx
+import { useState, useEffect } from "react";
 
-export default function Navbar() {
-  const [open, setOpen] = useState(false);
+export default function Navbar({ activeSection, currentView, onNavigate }) {
   const [scrolled, setScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  // ปิดเมนูเมื่อเปลี่ยนขนาดจอหรือคลิกลิงก์
   useEffect(() => {
-    const onResize = () => setOpen(false);
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    window.addEventListener("resize", onResize);
-    window.addEventListener("scroll", onScroll);
-    onScroll();
-    return () => {
-      window.removeEventListener("resize", onResize);
-      window.removeEventListener("scroll", onScroll);
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
     };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const navItems = [
-    { href: "#about", label: "About" },
-    { href: "#skills", label: "Skills" },
-    { href: "#projects", label: "Projects" },
-    /* { href: "#contact", label: "Contact" }, */
+  const navLinks = [
+    { id: "hero", label: "Home", type: "section" },
+    { id: "what-i-do", label: "What I Do", type: "section" },
+    { id: "about", label: "About", type: "section" },
+    { id: "projects", label: "Projects", type: "section" },
+    { id: "skills", label: "Skills", type: "section" },
+    { id: "process", label: "Process", type: "section" },
+    { id: "experience", label: "Experience", type: "section" },
+    { id: "resume", label: "Resume", type: "page" },
   ];
 
-  const handleLinkClick = (e, href) => {
-    // smooth scroll ในหน้าเดียว
-    if (href.startsWith("#")) {
-      e.preventDefault();
-      const el = document.querySelector(href);
-      if (el) {
-        el.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-      setOpen(false);
+  const handleNavClick = (e, link) => {
+    e.preventDefault();
+    setMobileMenuOpen(false);
+
+    if (link.type === "page" && link.id === "resume") {
+      onNavigate("resume");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.location.hash = "resume";
+      return;
     }
+
+    // Section navigation
+    onNavigate("portfolio", link.id);
+  };
+
+  const isLinkActive = (link) => {
+    if (link.id === "resume") {
+      return currentView === "resume";
+    }
+    return currentView === "portfolio" && activeSection === link.id;
   };
 
   return (
-    <nav className={`navbar navbar-expand-lg navbar-light py-3 custom-navbar ${scrolled ? "scrolled" : ""}`}>
-      <div className="container px-4 px-md-5 d-flex justify-content-between align-items-center">
-        {/* Brand */}
-        <a className="navbar-brand d-flex align-items-center gap-2" href="#top" onClick={(e)=>handleLinkClick(e,"#top")}>
-          <span className="fw-bolder text-gradient">Phutanes Trisiri</span>
+    <header className={`site-navbar ${scrolled ? "scrolled" : ""}`}>
+      <div className="container nav-container">
+        {/* Brand Monogram */}
+        <a
+          href="#hero"
+          className="nav-brand"
+          onClick={(e) => handleNavClick(e, { id: "hero", type: "section" })}
+        >
+          <div className="brand-icon">&lt;/&gt;</div>
+          <div className="brand-text">
+            <span className="brand-name">PHUTANES</span>
+            <span className="brand-title">DEVELOPER</span>
+          </div>
         </a>
 
-        {/* Hamburger */}
-        <button
-          className="navbar-toggler shadow-none border-0"
-          type="button"
-          aria-label="Toggle navigation"
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-        >
-          {/* ไอคอน hamburger/close แบบ SVG */}
-          <svg className={`hamburger ${open ? "is-open" : ""}`} width="28" height="28" viewBox="0 0 24 24" role="img">
-            <path className="line line1" d="M3 6h18" />
-            <path className="line line2" d="M3 12h18" />
-            <path className="line line3" d="M3 18h18" />
-          </svg>
-        </button>
+        {/* Desktop Navigation Links */}
+        <nav className="nav-menu">
+          {navLinks.map((link) => (
+            <a
+              key={link.id}
+              href={`#${link.id}`}
+              className={`nav-link ${isLinkActive(link) ? "active" : ""}`}
+              onClick={(e) => handleNavClick(e, link)}
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
 
-        {/* Links */}
-        <div className={`collapse navbar-collapse ${open ? "show" : ""}`}>
-          <ul className="navbar-nav ms-auto align-items-lg-center">
-            {navItems.map((item) => (
-              <li className="nav-item" key={item.href}>
-                <a
-                  className="nav-link px-lg-3"
-                  href={item.href}
-                  onClick={(e) => handleLinkClick(e, item.href)}
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+        {/* Final CTA Button */}
+        <div className="nav-actions">
+          <a
+            href="#contact"
+            className="btn-nav-cta"
+            onClick={(e) => handleNavClick(e, { id: "contact", type: "section" })}
+          >
+            <i className="bi bi-chat-dots-fill"></i>
+            <span>Contact Me</span>
+          </a>
         </div>
+
+        {/* Mobile Hamburger Button */}
+        <button
+          className="mobile-toggle"
+          onClick={() => setMobileMenuOpen((prev) => !prev)}
+          aria-label="Toggle navigation menu"
+        >
+          <i className={`bi ${mobileMenuOpen ? "bi-x-lg" : "bi-list"}`}></i>
+        </button>
       </div>
-    </nav>
+
+      {/* Mobile Drawer Menu */}
+      {mobileMenuOpen && (
+        <div className="mobile-drawer">
+          {navLinks.map((link) => (
+            <a
+              key={link.id}
+              href={`#${link.id}`}
+              className={`nav-link ${isLinkActive(link) ? "active" : ""}`}
+              onClick={(e) => handleNavClick(e, link)}
+            >
+              {link.label}
+            </a>
+          ))}
+          <a
+            href="#contact"
+            className="btn-nav-cta"
+            style={{ width: "fit-content", marginTop: "8px" }}
+            onClick={(e) => handleNavClick(e, { id: "contact", type: "section" })}
+          >
+            <i className="bi bi-chat-dots-fill"></i>
+            <span>Contact Me</span>
+          </a>
+        </div>
+      )}
+    </header>
   );
 }
