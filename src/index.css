@@ -917,7 +917,7 @@ section {
   align-items: center;
 }
 
-/* Realistic Modern Space Gray Laptop (Original High-Contrast Depth) */
+/* Realistic Modern Space Gray Laptop (Exact Reference Contrast & Depth) */
 .mockup-laptop-macbook {
   position: relative;
   width: 100%;
@@ -925,7 +925,7 @@ section {
   flex-direction: column;
   align-items: center;
   z-index: 5;
-  filter: drop-shadow(0 22px 44px rgba(7, 20, 38, 0.42));
+  filter: drop-shadow(0 20px 42px rgba(15, 23, 42, 0.38));
 }
 
 /* Laptop Display Lid */
@@ -937,9 +937,7 @@ section {
   border-bottom: none;
   border-radius: 16px 16px 0 0;
   padding: 8px 8px 0 8px;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.24),
-    0 0 36px rgba(60, 111, 217, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
   position: relative;
 }
 
@@ -952,26 +950,26 @@ section {
   height: 5px;
   border-radius: 50%;
   background: #090a0c;
-  box-shadow: inset 0 0 1.5px #38bdf8;
+  box-shadow: inset 0 0 1px #38bdf8;
 }
 
 .laptop-screen-display {
-  background: #071426;
+  background: #080c14;
   border-radius: 10px 10px 0 0;
   overflow: hidden;
-  border: 1px solid rgba(60, 111, 217, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 /* Dark Code Editor Header */
 .laptop-window-header {
-  height: 32px;
-  background: #0b1528;
+  height: 30px;
+  background: #0f1522;
   display: flex;
   align-items: center;
   justify-content: flex-start;
   padding: 0 12px;
   gap: 12px;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .window-dots {
@@ -992,22 +990,21 @@ section {
 
 .laptop-file-tab {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.76rem;
   font-weight: 500;
-  color: #f8fafc;
-  background: rgba(60, 111, 217, 0.14);
-  border: 1px solid rgba(60, 111, 217, 0.25);
+  color: #94a3b8;
+  background: rgba(255, 255, 255, 0.06);
   padding: 3px 10px;
-  border-radius: 5px;
+  border-radius: 4px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
 }
 
-/* Deep Navy Code Editor Body */
+/* Obsidian Code Editor Body */
 .laptop-code-body {
   padding: 16px 18px 26px;
-  background: linear-gradient(180deg, #071426 0%, #081020 100%);
+  background: #080c14;
   overflow: hidden;
 }
 
@@ -1016,7 +1013,7 @@ section {
   font-family: var(--font-mono);
   font-size: 0.81rem;
   line-height: 1.56;
-  color: #f8fafc;
+  color: #e2e8f0;
   background: transparent;
 }
 
@@ -1051,12 +1048,12 @@ section {
   min-width: 0;
 }
 
-/* Crisp High-Contrast Developer Syntax Highlighting (Original Vivid Tone) */
+/* Crisp High-Contrast Developer Syntax Highlighting (Exact Reference Colors) */
 .c-kw { color: #f472b6; font-weight: 600; }
 .c-var { color: #60a5fa; font-weight: 600; }
-.c-prop { color: #93c5fd; }
+.c-prop { color: #e2e8f0; }
 .c-str { color: #34d399; }
-.c-punc { color: #94a3b8; }
+.c-punc { color: #e2e8f0; }
 .c-fn { color: #60a5fa; }
 .c-cm { color: #64748b; font-style: italic; }
 
@@ -1102,10 +1099,10 @@ section {
   height: 5px;
   background: #101114;
   border-radius: 0 0 8px 8px;
-  box-shadow: 0 8px 18px rgba(7, 20, 38, 0.55);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.6);
 }
 
-/* Floating Personal Highlight Cards (Original Dark Navy Glass + Blue Glow) */
+/* Floating Personal Highlight Cards (Exact Reference Dark Midnight Glass) */
 .dev-floating-cards {
   position: absolute;
   inset: 0;
@@ -1119,24 +1116,18 @@ section {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  padding: 10px 14px;
-  background: rgba(11, 21, 40, 0.96);
+  padding: 11px 15px;
+  background: rgba(11, 19, 43, 0.96);
   backdrop-filter: blur(16px);
-  border: 1px solid rgba(60, 111, 217, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 14px;
-  box-shadow:
-    0 16px 34px rgba(7, 20, 38, 0.5),
-    0 0 22px rgba(60, 111, 217, 0.16),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.5);
   transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .dev-float-card:hover {
-  border-color: rgba(56, 189, 248, 0.65);
-  box-shadow:
-    0 18px 38px rgba(7, 20, 38, 0.55),
-    0 0 26px rgba(60, 111, 217, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  border-color: rgba(56, 189, 248, 0.45);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55), 0 0 18px rgba(56, 189, 248, 0.15);
 }
 
 .dev-float-card.card-graduate {
@@ -1150,31 +1141,33 @@ section {
   bottom: -16px;
   left: -34px;
   max-width: 245px;
+  background: rgba(11, 23, 56, 0.96);
+  border: 1px solid rgba(59, 130, 246, 0.4);
   animation: floatGentleRev 6.2s ease-in-out infinite alternate;
 }
 
 .dev-float-icon {
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
+  width: 28px;
+  height: 28px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.94rem;
+  font-size: 0.9rem;
   flex-shrink: 0;
   margin-top: 1px;
 }
 
 .dev-float-icon.icon-grad {
-  background: rgba(56, 189, 248, 0.16);
-  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 50%;
+  background: rgba(56, 189, 248, 0.15);
   color: #38bdf8;
 }
 
 .dev-float-icon.icon-ai {
-  background: linear-gradient(135deg, #1a46a0 0%, #3c6fd9 100%);
+  border-radius: 8px;
+  background: #2563eb;
   color: #ffffff;
-  box-shadow: 0 3px 12px rgba(60, 111, 217, 0.45);
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.35);
 }
 
 .dev-float-body {
@@ -1185,28 +1178,34 @@ section {
 }
 
 .dev-float-title {
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-weight: 700;
-  color: #f8fafc;
-  line-height: 1.22;
+  color: #ffffff;
+  line-height: 1.2;
   letter-spacing: -0.01em;
 }
 
 .dev-float-desc {
-  font-size: 0.69rem;
-  font-weight: 400;
+  font-size: 0.68rem;
+  font-weight: 500;
   color: #94a3b8;
   line-height: 1.3;
 }
 
 .dev-float-meta {
-  font-size: 0.67rem;
-  font-weight: 600;
-  color: #60a5fa;
+  display: inline-block;
+  width: fit-content;
+  margin-top: 3px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #10b981;
+  background: rgba(16, 185, 129, 0.15);
+  padding: 2px 7px;
+  border-radius: 5px;
   line-height: 1.25;
 }
 
-/* Bottom-Right Floating Tech Stack Column (Original Dark Glass Card Style) */
+/* Bottom-Right Floating Tech Stack Column (Exact Reference Dark Glass Cards) */
 .hero-tech-stack-column {
   position: absolute;
   right: -62px;
@@ -1214,7 +1213,7 @@ section {
   display: flex;
   flex-direction: column;
   gap: 7px;
-  width: 198px;
+  width: 204px;
   z-index: 8;
   animation: floatGentleRev 5.8s ease-in-out infinite alternate;
 }
@@ -1222,16 +1221,13 @@ section {
 .hero-tech-card {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 7px 12px;
-  background: rgba(11, 21, 40, 0.96);
+  gap: 11px;
+  padding: 8px 14px;
+  background: rgba(11, 19, 43, 0.95);
   backdrop-filter: blur(16px);
-  border: 1px solid rgba(60, 111, 217, 0.32);
-  border-radius: 12px;
-  box-shadow:
-    0 12px 24px rgba(7, 20, 38, 0.48),
-    0 0 14px rgba(60, 111, 217, 0.1),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
     border-color 0.25s ease,
     box-shadow 0.25s ease,
@@ -1241,17 +1237,14 @@ section {
 
 .hero-tech-card:hover {
   transform: translateX(3px) translateY(-1px);
-  border-color: rgba(56, 189, 248, 0.55);
-  box-shadow:
-    0 14px 28px rgba(7, 20, 38, 0.55),
-    0 0 18px rgba(60, 111, 217, 0.24),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  background: #13223f;
+  border-color: rgba(56, 189, 248, 0.45);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45), 0 0 16px rgba(56, 189, 248, 0.15);
+  background: rgba(15, 25, 55, 0.98);
 }
 
 .hero-tech-icon {
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1259,8 +1252,8 @@ section {
 }
 
 .hero-tech-svg {
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
   display: block;
 }
 
@@ -1272,17 +1265,17 @@ section {
 }
 
 .hero-tech-title {
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-weight: 700;
-  color: #f8fafc;
+  color: #ffffff;
   line-height: 1.2;
   letter-spacing: -0.01em;
   white-space: nowrap;
 }
 
 .hero-tech-subtitle {
-  font-size: 0.65rem;
-  font-weight: 400;
+  font-size: 0.68rem;
+  font-weight: 500;
   color: #94a3b8;
   line-height: 1.15;
   white-space: nowrap;
