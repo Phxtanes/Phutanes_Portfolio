@@ -6,24 +6,25 @@ export default function WhatIDo() {
   return (
     <section id="what-i-do" className="what-i-do-section">
       <div className="container">
-        <div className="reveal-on-scroll">
+        <div className="what-i-do-header reveal-on-scroll is-visible">
           <span className="section-label">
-            <i className="bi bi-gear-wide-connected"></i> Core Capabilities
+            <i className="bi bi-gear-wide-connected"></i> CORE CAPABILITIES
           </span>
           <h2 className="section-title">What I Do</h2>
-          <p className="section-subtitle">
-            ออกแบบและพัฒนาเว็บแอปพลิเคชัน, ระบบ Backend ที่มีเสถียรภาพ และโครงสร้างฐานข้อมูล เพื่อตอบสนองการทำงานจริงของธุรกิจอย่างมีประสิทธิภาพ
-          </p>
         </div>
 
         <div className="what-i-do-grid">
           {WHAT_I_DO.map((item) => (
-            <div className="capability-card reveal-on-scroll" key={item.id}>
-              <div className="capability-icon-box">
-                <i className={`bi ${item.icon}`}></i>
+            <article className="capability-card reveal-on-scroll is-visible" key={item.id}>
+              <div className="capability-card-top">
+                <div className="capability-icon-box" aria-hidden="true">
+                  <i className={`bi ${item.icon}`}></i>
+                </div>
+                <h3 className="capability-title">{item.title}</h3>
               </div>
-              <h3 className="capability-title">{item.title}</h3>
+
               <p className="capability-desc">{item.description}</p>
+
               <div className="capability-tags">
                 {item.tags.map((tag) => {
                   const iconInfo = resolveTechIcon(tag);
@@ -34,19 +35,20 @@ export default function WhatIDo() {
                           src={iconInfo.src}
                           alt={tag}
                           className="capability-tag-img"
+                          loading="lazy"
                           onError={(e) => {
-                            e.target.style.display = "none";
+                            e.currentTarget.style.display = "none";
                           }}
                         />
                       ) : (
-                        <i className={`bi ${iconInfo.iconClass} capability-tag-bi`}></i>
+                        <i className={`bi ${iconInfo.iconClass} capability-tag-bi`} aria-hidden="true"></i>
                       )}
                       <span>{tag}</span>
                     </span>
                   );
                 })}
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>

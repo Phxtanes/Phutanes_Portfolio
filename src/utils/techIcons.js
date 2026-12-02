@@ -27,6 +27,7 @@ const TECH_IMAGE_MAP = {
   "express.js": "assets/express-icon.svg",
   "express": "assets/express-icon.svg",
   "lumen (laravel)": "assets/laravel-icon.svg",
+  "php (lumen)": "assets/laravel-icon.svg",
   "lumen / laravel": "assets/laravel-icon.svg",
   "laravel": "assets/laravel-icon.svg",
   "lumen": "assets/laravel-icon.svg",
@@ -70,6 +71,12 @@ const TECH_IMAGE_MAP = {
 
 const TECH_BI_ICON_MAP = {
   "gemini ai": "bi-stars",
+  "hermes 3": "bi-cpu",
+  "hermes agent": "bi-cpu",
+  "openrouter api": "bi-robot",
+  "openrouter": "bi-robot",
+  "rag": "bi-diagram-3-fill",
+  "ai & rag": "bi-stars",
   "google gemini ai": "bi-stars",
   "google gemini ai (@google/genai)": "bi-stars",
   "gemini": "bi-stars",

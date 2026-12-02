@@ -1,948 +1,563 @@
 // src/data/portfolioData.js
 // Comprehensive single source of truth for Phutanes Trisiri's Portfolio & Professional Resume
+// Aligned with the latest Resume (Phutanes Trisiri-Resume.pdf)
 
 export const PERSONAL_INFO = {
   name: "Phutanes Trisiri",
   nickname: "Phutanes",
-  role: "Full-Stack Software Developer",
-  tagline: "I Build Digital Products that Solve Real Problems.",
+  role: "Software Developer | Full-Stack Developer",
+  tagline: "I Build Software That Makes Work Easier.",
   subTagline:
-    "Software Developer with experience building internal systems, enterprise workflows, and business applications that improve efficiency and operational speed.",
+    "Building practical web applications that simplify workflows, solve everyday problems, and help teams work more efficiently.",
   resumeSummary:
-    "Final-year university student and Full-Stack Developer with hands-on experience developing real-world B2B CRM and internal business platforms, working across frontend, backend, databases, enterprise authentication, AI integration, and deployment.",
+    "Software Developer with hands-on experience developing enterprise CRM platforms, government compliance portals, and internal business systems. Proven track record across frontend, backend, relational & vector databases, AI/RAG integration, and automated CI/CD pipelines.",
   education: {
-    degree: "Bachelor of Science in Computer Science",
+    degree: "Bachelor of Science Program in Computer Science",
+    faculty: "Science and Technology",
     university: "University of the Thai Chamber of Commerce (UTCC)",
     gpax: "3.52",
-    status: "Final-Year Student",
-    graduationYear: "2026",
+    period: "2022 – 2026",
+    status: "Graduated (Second-Class Honors)",
   },
   contact: {
     email: "phutanes.tri@gmail.com",
-    phone: "+66 94 418 6852",
+    phone: "094-418-6852",
     phoneRaw: "0944186852",
     location: "Bangkok, Thailand",
     workType: "On-site, Hybrid & WFH",
     github: "https://github.com/Phxtanes",
-    linkedin: "https://linkedin.com/in/phutanes-trisiri",
+    linkedin: "https://www.linkedin.com/in/phutanes-trisiri-92a552388/",
+    website: "https://phxtanes.github.io/Phutanes_Portfolio/",
     lineId: "_phutanes_",
     lineUrl: "https://line.me/ti/p/~_phutanes_",
     instagram: "https://instagram.com/phxtanes_",
     instagramHandle: "phxtanes_",
-    resumePdf: "assets/Phutanes Trisiri - Resume.pdf",
+    resumePdf: "assets/Phutanes Trisiri-Resume.pdf",
     profileImg: "assets/Phutanes_Profile.jpg",
     altProfileImg: "assets/Profile-Phutanes.png",
   },
+  highlights: [
+    { label: "Full-Stack Development", icon: "bi-layers-half" },
+    { label: "Business Applications", icon: "bi-briefcase-fill" },
+    { label: "AI Integration", icon: "bi-stars" },
+  ],
   stats: [
-    { label: "Projects Completed", labelLine1: "PROJECTS", labelLine2: "COMPLETED", value: "7+", icon: "bi-folder2" },
-    { label: "Real Systems Built", labelLine1: "REAL", labelLine2: "SYSTEMS BUILT", value: "3+", icon: "bi-layers" },
-    { label: "Years Experience", labelLine1: "YEARS", labelLine2: "EXPERIENCE", value: "2+", icon: "bi-clock" },
-    { label: "UTCC GPAX", labelLine1: "UTCC", labelLine2: "GPAX", value: "3.52", icon: "bi-award" },
+    { label: "Featured Projects", labelLine1: "4 Featured", labelLine2: "Projects", value: "4", icon: "bi-folder2" },
+    { label: "Qonnect (SCG Group)", labelLine1: "Qonnect", labelLine2: "(SCG Group)", value: "SCG", icon: "bi-building" },
+    { label: "UTCC Honors GPAX 3.52", labelLine1: "UTCC Honors", labelLine2: "GPAX 3.52", value: "3.52", icon: "bi-award" },
   ],
 };
 
 export const WHAT_I_DO = [
   {
-    id: "web-dev",
-    title: "Web Application Development",
+    id: "fullstack-dev",
+    title: "Full-Stack Web Apps",
     description:
-      "พัฒนาเว็บแอปพลิเคชันและระบบพอร์ทัลภายในองค์กรที่ตอบสนองรวดเร็ว มีประสิทธิภาพสูง และตรงตามกระบวนการทำงานจริงของผู้ใช้",
+      "พัฒนาเว็บแอปและระบบภายในองค์กรให้ใช้งานง่าย ตอบสนองไว และตรงกับกระบวนการทำงานจริง",
     icon: "bi-globe2",
-    tags: ["Nuxt 3", "Vue.js", "React", "TypeScript"],
+    tags: ["Nuxt 3", "Vue 3", "React", "Tailwind CSS"],
   },
   {
-    id: "backend-api",
-    title: "Backend & API Development",
+    id: "backend-db",
+    title: "Backend, APIs & Databases",
     description:
-      "ออกแบบและพัฒนา RESTful API ที่มีความปลอดภัยสูง จัดการ Business Logic, ระบบยืนยันตัวตน (Authentication) และการประมวลผลข้อมูล",
+      "ออกแบบ RESTful API, ระบบสิทธิ์ (RBAC) และโครงสร้างฐานข้อมูลที่แม่นยำ รองรับข้อมูลได้เสถียร",
     icon: "bi-hdd-network",
-    tags: ["Node.js", "Lumen / Laravel", "Spring Boot", "Express"],
+    tags: ["Node.js", "Express.js", "PHP (Lumen)", "MySQL", "Milvus"],
   },
   {
-    id: "database",
-    title: "Database Design & Architecture",
+    id: "ai-integration",
+    title: "AI, RAG & LINE OA",
     description:
-      "ออกแบบโครงสร้างฐานข้อมูลที่มีมาตรฐาน (Normalization), ปรับแต่ง Indexing และ Query เพื่อความรวดเร็วและรองรับข้อมูลปริมาณมาก",
-    icon: "bi-database",
-    tags: ["MySQL", "Supabase", "SQL Server", "Query Tuning"],
+      "เชื่อมต่อ AI/RAG เพื่อสืบค้นข้อมูลองค์กร และพัฒนา LINE OA Chatbot ช่วยตอบคำถามและส่งต่องาน",
+    icon: "bi-stars",
+    tags: ["Hermes Agent", "RAG", "OpenRouter API", "LINE OA"],
   },
   {
-    id: "business-systems",
-    title: "Business System Development",
+    id: "devops-cicd",
+    title: "CI/CD & Deployment",
     description:
-      "แปลงความต้องการทางธุรกิจที่ซับซ้อนให้เป็นระบบอัตโนมัติ, โมดูล CRM/ERP, ระบบสิทธิ์ผู้ใช้งาน (RBAC) และรายงานสรุปข้อมูล",
-    icon: "bi-diagram-3",
-    tags: ["Workflow Automation", "Audit Trails", "Role-Based Access"],
-  },
-  {
-    id: "ui-ux",
-    title: "UI / UX & Prototype Design",
-    description:
-      "ออกแบบหน้าจอที่ใช้งานง่ายโดยเน้นประสบการณ์ผู้ใช้ (User-Centered), ออกแบบ User Journey และจัดทำ Interactive Prototype บน Figma",
-    icon: "bi-brush",
-    tags: ["Figma", "Design Systems", "Usability Testing", "Wireframing"],
+      "วาง Pipeline อัตโนมัติด้วย Docker และ GitLab CI/CD เพื่อให้การอัปเดตและส่งมอบระบบราบรื่น",
+    icon: "bi-gear-wide-connected",
+    tags: ["Docker", "GitLab CI/CD", "Git", "Figma"],
   },
 ];
 
+/**
+ * 4 Core Projects according to the latest Resume
+ */
 export const PROJECTS_DATA = [
-  // 0) Featured Flagship B2B CRM
+  // 1) Qonnect CRM (Funnel Sai MU)
   {
     id: "qonnect-crm",
-    title: "Qonnect CRM & Sales Opportunity Platform",
-    titleTh: "ระบบบริหารความสัมพันธ์ลูกค้าและกระบวนการขาย B2B (Qonnect)",
-    category: "ระบบบริหารธุรกิจ (Business Systems)",
-    categoryFilter: "business",
-    oneLiner:
-      "แพลตฟอร์ม Full-Stack B2B CRM และบริหารโอกาสการขาย (Sales Pipeline) พร้อมระบบล็อกอินองค์กร Azure AD, ผู้ช่วย AI ค้นหาเอกสาร (RAG) และเชื่อมต่อ LINE OA",
-    role: "Software Developer (Full-Stack)",
-    year: "2026",
-    type: "โปรเจกต์ระดับองค์กร / สัญญาธุรกิจจริง (Qonnect - SCG)",
-    tech: ["Nuxt 3", "Vue 3", "TailwindCSS", "Express.js", "MySQL", "Sequelize", "Milvus", "Azure AD", "Docker"],
-    previewImage: "",
+    title: "Qonnect CRM (Funnel Sai MU)",
+    headerTitle: "Qonnect CRM (ระบบบริหารความสัมพันธ์ลูกค้าและยอดขาย)",
+    headerMeta: "Enterprise CRM & SaaS • Qonnect (SCG Group)",
+    storyHeadline: "ระบบจัดการโอกาสทางการขาย (Sales Pipeline) และ Business Automation ครบวงจร",
+    storyDescription:
+      "ระบบ CRM และ Sales Pipeline สำหรับบริหารงานขายระดับองค์กร เกิดขึ้นเพื่อแก้ปัญหาข้อมูลการขายที่กระจัดกระจายและติดตามดีลได้ยาก ระบบนี้ช่วยรวมศูนย์ข้อมูลลูกค้า มีแดชบอร์ดดูสถานะการขายแบบเรียลไทม์ และเชื่อมต่อ AI RAG (Hermes 3 + Milvus) กับ LINE OA ทำให้ทีมขายสืบค้นข้อมูลสินค้าและโปรโมชั่นได้ทันทีโดยไม่ต้องค้นหาเอง ช่วยลดขั้นตอนที่ซ้ำซ้อน และเพิ่มความเร็วในการปิดการขายได้อย่างชัดเจน",
+    caption: "ภาพจากระบบงานจริง • สถาปัตยกรรมระบบ Enterprise CRM",
+    actionLinkText: "ขยายดูภาพสถาปัตยกรรมระบบ ↗",
+    company: "Qonnect (SCG Group)",
+    organization: "BIIC Co., Ltd.",
+    position: "Software Developer",
+    role: "Software Developer",
+    period: "Jan 2026 – Present",
+    employment: "Internship: Jan – Apr 2026 | Contract Extension: May – Dec 2026",
+    projectType: "Enterprise CRM & SaaS",
+    badge: "Enterprise / SCG Group",
     accentColor: "#1a46a0",
-    badge: "ผลงานเด่น (Featured Work)",
-    statusType: "live",
-    statusText: "พัฒนาและใช้งานจริง (Production)",
     overview:
-      "ระบบบริหารความสัมพันธ์ลูกค้าและไปป์ไลน์การขายระดับองค์กร B2B ออกแบบและพัฒนาเพื่อยกระดับกระบวนการทำงานภายใน ตั้งแต่การรับข้อมูลลูกค้า (Lead), การติดตามสถานะการขาย (Opportunity), การออกใบเสนอราคา (Quotation), การจัดทำใบสั่งซื้อ (PO) ไปจนถึงการสรุปยอดขาย (Revenue) พร้อมระบบ Single Sign-On, Background Jobs และระบบผู้ช่วย AI อัจฉริยะ",
-    problem:
-      "ทีมขายประสบปัญหาการสื่อสารที่กระจัดกระจาย การติดตามโอกาสการขายบน Spreadsheet ที่ตกหล่นง่าย การออกใบเสนอราคาที่ไม่มีประวัติแก้ไขชัดเจน และการตอบกลับลูกค้าบน LINE OA ที่ล่าช้า",
-    businessRequirements: [
-      "ระบบติดตามกระบวนการขาย B2B ครบวงจร (Lead → Opportunity → Quotation → Purchase Order → Revenue)",
-      "ระบบล็อกอินและกำหนดสิทธิ์ระดับองค์กร (SSO ผ่าน Azure AD / MSAL และระบบ RBAC)",
-      "ระบบผู้ช่วย AI ช่วยสืบค้นข้อมูลเชิงเทคนิคและเอกสารสินค้า (RAG ร่วมกับ Milvus Vector Search)",
-      "เชื่อมต่อ LINE Official Account แบบสองทิศทาง รองรับ Flex Messages, การตอบกลับอัตโนมัติ และการส่งต่อให้พนักงานดูแล",
-      "ระบบ Background Tasks ทำงานอัตโนมัติ เช่น การแจ้งเตือนอีเมล, ตรวจสอบยอด และสร้างรายงานประจำวัน",
-      "ติดตั้งระบบด้วย Docker Compose และทำ CI/CD ด้วย GitLab CI/CD",
+      "Enterprise CRM and Sales Opportunity Management platform designed to support business workflows across the sales lifecycle.",
+    description:
+      "แพลตฟอร์มบริหารความสัมพันธ์ลูกค้าและจัดการโอกาสทางการขายระดับองค์กร (Enterprise CRM & Sales Pipeline) ออกแบบเพื่อรองรับขั้นตอนการขายของธุรกิจอย่างเป็นระบบ ตั้งแต่การสร้าง Lead, การติดตาม Sales Opportunity, การออกใบเสนอราคา ไปจนถึงการวิเคราะห์ยอดขาย พร้อมผสานเทคโนโลยี AI และ LINE OA",
+    responsibilities: [
+      "Full-Stack Web Development using Nuxt 3, Vue 3, Express.js, and MySQL to manage the full sales lifecycle.",
+      "CRM & Sales Opportunity Management: role-based access control (Azure AD / MSAL) and business workflow automation.",
+      "Sales Dashboard & Business Automation: real-time pipeline visualization, deal velocity tracking, and automated revenue KPI reporting.",
+      "AI & RAG Integration: LLM-powered Retrieval-Augmented Generation using Hermes 3, OpenRouter API, and Milvus vector search for intelligent enterprise data retrieval.",
+      "LINE OA Integration: conversational webhook handling, interactive Flex Messages, and seamless human handoff workflows.",
+      "CI/CD & Deployment: automated testing, container build, and deployment pipelines using GitLab CI/CD and Docker Compose.",
     ],
-    myResponsibility: [
-      "ออกแบบและพัฒนาโครงสร้าง Full-Stack ด้วย Nuxt 3 / Vue 3 Composition API, Express.js Backend และ MySQL ผ่าน Sequelize ORM",
-      "พัฒนาระบบ Enterprise Authentication ด้วย Azure AD / MSAL และกำหนดสิทธิ์การเข้าถึง (RBAC) ทั้งในส่วน Frontend Guards และ Backend Middleware",
-      "ออกแบบและพัฒนา AI RAG Pipeline โดยใช้ Milvus Vector Database ในการแปลงและค้นหาข้อมูลเวกเตอร์ พร้อมทำ Prompt Engineering และ Guardrails",
-      "พัฒนาการเชื่อมต่อ LINE Messaging API จัดการ Webhook, ส่งการ์ด Flex Message และป้องกันปัญหาส่งข้อความซ้ำซ้อน",
-      "กำหนดค่า GitLab CI/CD Pipeline และจัดการ Multi-Container Deployment ด้วย Docker Compose",
-      "เก็บรวบรวม Requirement จากผู้ใช้งานจริง และออกแบบ Flow หน้าจอ UX/UI บน Figma",
+    tech: ["Nuxt 3", "Vue 3", "Express.js", "MySQL", "Docker", "GitLab CI/CD", "Milvus", "Hermes 3", "LINE OA"],
+    screenshots: [
+      {
+        id: "qonnect-1",
+        title: "Enterprise Sales Opportunity Pipeline",
+        caption: "Sales Opportunity & Revenue Forecasting Management",
+        path: "images/projects/qonnect/dashboard.webp",
+        fallbackIcon: "bi-diagram-3-fill",
+        fallbackType: "crm",
+      },
+      {
+        id: "qonnect-2",
+        title: "AI Knowledge Ingestion & RAG Assistant",
+        caption: "Hermes 3 & Milvus Vector Database Search Integration",
+        path: "images/projects/qonnect/overview.webp",
+        fallbackIcon: "bi-stars",
+        fallbackType: "ai",
+      },
     ],
-    workflow: [
-      { step: "01", name: "รับข้อมูลลูกค้า (Lead & Inquiry)", desc: "บันทึกข้อมูลลูกค้าที่สนใจจากระบบเว็บและ LINE OA พร้อมระบบ AI ช่วยคัดกรองเบื้องต้น" },
-      { step: "02", name: "ติดตามการขาย (Opportunity Pipeline)", desc: "จัดการขั้นตอนการขายบน Kanban Board แสดงโอกาสปิดการขาย มูลค่าดีล และผู้รับผิดชอบ" },
-      { step: "03", name: "ออกใบเสนอราคาและ PO (Quotation & PO)", desc: "สร้างและแก้ไขใบเสนอราคาอย่างรวดเร็ว พร้อมบันทึกประวัติการแก้ไขและผูกกับใบสั่งซื้อ" },
-      { step: "04", name: "สรุปรายได้และแดชบอร์ด (Revenue & Analytics)", desc: "แสดงแดชบอร์ดสรุปยอดขาย คาดการณ์รายได้ และสถิติ KPI ของทีมแบบ Real-time" },
-    ],
-    solution:
-      "พัฒนาแพลตฟอร์ม CRM ครบวงจรที่รวมการใช้งานที่เรียบง่าย ความปลอดภัยระดับ Enterprise ระบบงานอัตโนมัติ และเทคโนโลยี AI เข้าด้วยกัน ช่วยลดระยะเวลาการปิดการขายและเพิ่มประสิทธิภาพการทำงานของทีม",
-    keyFeatures: [
-      { title: "กระดาน Kanban ติดตามการขาย", desc: "กระดานติดตามสถานะดีลแบบ Drag-and-Drop พร้อมแสดงมูลค่ารวมและเปอร์เซ็นต์ความสำเร็จ" },
-      { title: "ระบบยืนยันตัวตน Azure AD & สิทธิ์ RBAC", desc: "เข้าสู่ระบบด้วยบัญชีองค์กร และควบคุมสิทธิ์การเข้าถึงข้อมูลตามหน้าที่ของพนักงาน" },
-      { title: "ผู้ช่วย AI ค้นหาเอกสาร (RAG)", desc: "สืบค้นข้อมูลสินค้าและคู่มือการขายอย่างแม่นยำผ่าน Milvus Vector Search ตอบคำถามได้ทันที" },
-      { title: "ระบบเชื่อมต่อ LINE OA & Flex UI", desc: "แสดงผลการ์ดข้อมูลสวยงาม รองรับการตอบกลับอัตโนมัติและการรับเรื่องต่อโดยทีมงาน" },
-    ],
-    technicalImplementation: {
-      frontend: "Nuxt 3, Vue 3 Composition API, Pinia State Management, TailwindCSS และกราฟ Chart.js",
-      backend: "Express.js RESTful API, Sequelize ORM, node-cron สำหรับงาน Background Jobs และ Nodemailer",
-      database: "MySQL พร้อมการออกแบบ Schema อย่างมีมาตรฐาน (Normalized), Foreign Keys และ Migration Scripts",
-      integration: "Azure AD (MSAL), Milvus Vector Database, LINE Messaging API Webhook และ GitLab CI/CD",
-    },
-    challenges:
-      "การจัดการ Webhook ปริมาณมากจาก LINE OA ไม่ให้เกิดข้อความซ้ำซ้อน และการทำให้ระบบค้นหา AI (RAG) ตอบสนองได้ในระดับเสี้ยววินาที แก้ปัญหาโดยใช้ระบบ Deduplication และปรับแต่ง Vector Indexing บน Milvus",
-    result:
-      "ช่วยเพิ่มความคล่องตัวในการทำงานของทีมขาย ลดระยะเวลาออกใบเสนอราคา และมีผู้ช่วย AI พร้อมตอบคำถามข้อมูลสินค้าให้ทีมงานได้ตลอด 24 ชั่วโมง",
-    whatILearned:
-      "ได้ประสบการณ์จริงในการสร้างระบบ B2B SaaS ระดับองค์กร, การรักษาความปลอดภัยและการยืนยันตัวตนด้วย Azure AD, สถาปัตยกรรม AI Vector Search (RAG) และการ Deploy ระบบด้วย Docker ในระดับ Production",
   },
 
-  // 1) UTCC Lost & Found (Unifind)
+  // 2) Disabled Persons Employment Report Submission System
   {
-    id: "utcc-lost-found",
-    title: "UTCC Lost & Found Management System (Unifind)",
-    titleTh: "ระบบบันทึก จัดการ และจับคู่ของหายอัจฉริยะ มหาวิทยาลัยหอการค้าไทย (Capstone Project)",
-    category: "เว็บแอปพลิเคชัน (Web Applications)",
-    categoryFilter: "web",
-    oneLiner:
-      "ระบบบริหารจัดการของหายและทรัพย์สินตกหล่นแบบครบวงจร พร้อม Staff-Only Portal, ผู้ช่วย AI อัจฉริยะวิเคราะห์จับคู่ของหาย (Google Gemini) และแจ้งเตือนผ่าน LINE Official Account (LINE OA) สำหรับ ม.หอการค้าไทย",
-    role: "Full-Stack Developer & AI / UI Designer",
-    year: "2025 - 2026",
-    type: "โปรเจกต์จบการศึกษา / ระบบใช้งานจริงในสถาบัน (Capstone Project)",
-    tech: ["Nuxt 3", "Vue 3", "Node.js", "Express.js", "Supabase", "Gemini AI", "LINE Messaging API", "Tailwind CSS", "Pinia", "Docker", "Figma"],
-    previewImage: "",
-    accentColor: "#1a46a0",
-    badge: "ผลงาน Capstone (Final Capstone)",
-    statusType: "completed",
-    statusText: "สร้างขึ้นจริง (ผ่านการประเมิน Capstone & พัฒนาระบบจริง)",
-    overview:
-      "Unifind คือระบบบริหารจัดการของหายและทรัพย์สินตกหล่นแบบครบวงจรสำหรับมหาวิทยาลัยหอการค้าไทย (UTCC) พัฒนาขึ้นเพื่อแก้ปัญหาการโพสต์หาของกระจัดกระจายบนโซเชียลมีเดีย โดยรวมศูนย์ข้อมูลเป็น Staff-Only Portal สำหรับเจ้าหน้าที่ ผสานพลัง Google Gemini AI ในการวิเคราะห์จับคู่ของหาย (Smart Matching) และเชื่อมต่อ LINE Official Account (LINE OA) เพื่อส่งการแจ้งเตือนและบริการค้นหาของหายแก่นักศึกษาแบบเรียลไทม์",
-    problem:
-      "ปัญหาการโพสต์หาของหายที่กระจัดกระจายบนโซเชียลมีเดีย การบันทึกด้วยมือที่เสี่ยงต่อการสูญหาย การขาดการจับคู่ระหว่างของที่พบกับคำร้องของนักศึกษา และขั้นตอนการยืนยันความเป็นเจ้าของที่ล่าช้า",
-    businessRequirements: [
-      "Staff-Only Portal: ระบบปิดที่ต้องผ่านการอนุมัติสิทธิ์ (Admin Approval) จากแอดมิน เพื่อความปลอดภัยของข้อมูลทรัพย์สิน",
-      "ระบบบันทึกของที่พบและของที่หาย: บันทึกข้อมูลละเอียดพร้อมรูปถ่าย หมวดหมู่ อาคาร/สถานที่จัดเก็บ และตู้ล็อกเกอร์",
-      "AI Lost & Found Matcher: ปัญญาประดิษฐ์เปรียบเทียบคุณลักษณะ สี แบรนด์ สถานที่ และเวลา เพื่อจับคู่ของหายกับของที่พบโดยอัตโนมัติ",
-      "LINE OA Omnichannel: นักศึกษาสามารถค้นหาของ แจ้งของหาย และรับ Flex Message แจ้งเตือนเมื่อพบของผ่าน LINE",
-      "ระบบตรวจสอบสิทธิ์และส่งมอบ (Claim Verification): ขั้นตอนพิสูจน์ความเป็นเจ้าของและบันทึกประวัติการส่งคืนพร้อม Audit Log",
-      "แดชบอร์ดและสถิติ: แสดงข้อมูลแบบเรียลไทม์ อัตราการส่งคืนสำเร็จ กราฟแนวโน้ม และสถานะตู้ล็อกเกอร์",
-    ],
-    myResponsibility: [
-      "พัฒนาระบบ Full-Stack ตั้งแต่การออกแบบสถาปัตยกรรม Database บน Supabase ไปจนถึง Frontend บน Nuxt 3",
-      "พัฒนา Backend REST API ด้วย Node.js / Express.js, JWT Middleware และระบบยืนยันตัวตน OTP Email",
-      "ออกแบบและเชื่อมต่อ AI Smart Matching Service โดยใช้ Google Gemini SDK พร้อมพัฒนาระบบ Multi-Model Fallback",
-      "พัฒนาระบบ LINE Official Account Webhook และออกแบบ Rich Flex Message การ์ดแจ้งเตือนแบบโต้ตอบได้",
-      "ออกแบบ User Interface บน Figma และแปลงเป็นโค้ดด้วย Tailwind CSS ตามหลัก Modern & Clean Dashboard",
-      "ทำ Dockerization จัดโครงสร้าง Container สำหรับการ Deploy และเชื่อมโยง Environment ทั้งหมด",
-    ],
-    workflow: [
-      { step: "01", name: "รับแจ้งและบันทึกสิ่งของ (Item Check-In & Storage)", desc: "เจ้าหน้าที่บันทึกข้อมูลของที่เก็บได้ ระบุหมวดหมู่ ตำแหน่งอาคาร/ชั้น กำหนดหมายเลขตู้ Locker และอัปโหลดภาพถ่ายเข้าระบบ" },
-      { step: "02", name: "ประมวลผลจับคู่อัจฉริยะ (AI Smart Matching)", desc: "ระบบดึงโมเดล Google Gemini AI เปรียบเทียบของที่เพิ่งรับเข้ามากับรายการที่แจ้งหายไว้ คำนวณคะแนน Confidence Score และให้เหตุผลในการจับคู่" },
-      { step: "03", name: "แจ้งเตือนนักศึกษาอัตโนมัติ (LINE Push Notification)", desc: "หากผลการจับคู่ผ่านเกณฑ์ ระบบจะส่ง LINE Flex Message แจ้งเตือนตรงไปยังแชทของนักศึกษาที่ผูกบัญชีอีเมลสถาบันไว้ทันที" },
-      { step: "04", name: "ตรวจสอบและส่งมอบสิ่งของ (Claim Verification & Audit)", desc: "นักศึกษามาติดต่อขอรับของ เจ้าหน้าที่ตรวจสอบหลักฐานและบันทึกการส่งมอบ (Claim Record) ปลดล็อกเกอร์ และบันทึก Audit Log ปิดเคส" },
-    ],
-    solution:
-      "แพลตฟอร์มส่วนกลางที่เชื่อมโยงนักศึกษากับเจ้าหน้าที่ผ่าน AI Smart Matching และ LINE OA ช่วยให้ค้นหาและจับคู่ของหายได้สะดวกรวดเร็ว แม่นยำ และมีระบบบันทึกการรับมอบสิ่งของที่โปร่งใสตรวจสอบได้",
-    keyFeatures: [
-      { title: "AI Matching Engine (Multi-Model Fallback)", desc: "ระบบจับคู่อัจฉริยะด้วย Google Gemini AI ทำการวิเคราะห์ภาพและข้อความเชิงลึก พร้อมระบบ Fallback สลับโมเดลอัตโนมัติเพื่อป้องกัน Rate Limit" },
-      { title: "LINE OA Integration & Flex Messages 2.0", desc: "ระบบ Chatbot ผ่าน LINE Messaging API รองรับการยืนยันตัวตนด้วย OTP Email (@utcc.ac.th), การค้นหาของด้วยภาษาธรรมชาติ และการส่งการ์ด Flex Message" },
-      { title: "Locker & Physical Storage Management", desc: "ระบบบริหารจัดการตู้ล็อกเกอร์ 12 ตู้ (Locker 1-12) ตรวจสอบสถานะ ว่าง / ใช้งาน / ซ่อมบำรุง แบบ Interactive Grid" },
-      { title: "Real-Time Analytics & Dashboard", desc: "แดชบอร์ดสรุปสถิติแบบเรียลไทม์ กราฟวิเคราะห์ด้วย Chart.js แสดงหมวดหมู่ยอดนิยม อาคารที่พบของบ่อย และอัตราความสำเร็จในการส่งคืน" },
-      { title: "Role-Based Access Control (RBAC) & Approval", desc: "ระบบจัดการสิทธิ์ผู้ใช้งาน (ADMIN / STAFF) มีขั้นตอนรอการอนุมัติสิทธิ์ (Pending Approval) และการระงับบัญชี (Deactivate)" },
-      { title: "Offline Fallback Mechanism", desc: "มีระบบ Local JSON Fallback รองรับการทำงานและค้นหาข้อมูลได้อย่างต่อเนื่องแม้ระบบเชื่อมต่อภายนอกขัดข้อง" },
-    ],
-    technicalImplementation: {
-      frontend: "Nuxt 3 & Vue 3 (Composition API) พร้อม Pinia State Management, Tailwind CSS, Axios, Chart.js และ Day.js",
-      backend: "Node.js & Express.js REST API พร้อม JWT Authentication, Bcrypt, Multer (File Upload) และ WebSocket สำหรับ Real-time Events",
-      database: "Supabase (PostgreSQL) โครงสร้าง 13+ ตารางความสัมพันธ์ (Relational Schema) พร้อมระบบ Enums, Foreign Keys และ Audit Log",
-      integration: "Google Gemini AI SDK (@google/genai) สำหรับการ Matching เชิงความหมาย, LINE Messaging API (Webhook & Push) และ Docker Compose",
-    },
-    challenges:
-      "ความแม่นยำในการจับคู่: ทำ Prompt Engineering บน Gemini AI พิจารณา 4 มิติ (ชนิด, สี/แบรนด์, สถานที่, เวลา) ส่งผลลัพธ์เป็น Structured JSON | การจัดการ Quota: สร้าง Multi-Model Fallback สลับโมเดล AI ในกลุ่ม Gemini อัตโนมัติ | ความปลอดภัย: ระบบ Staff-Only Portal ร่วมกับ OTP Email ผูก LINE ID",
-    result:
-      "ยกระดับการให้บริการของมหาวิทยาลัย เปลี่ยนเป็นระบบรวมศูนย์ดิจิทัล 100%, ลดระยะเวลาเฉลี่ยในการจับคู่และติดตามของหายได้มากกว่า 70% ด้วย AI Matching และ LINE Push Notification พร้อมความโปร่งใสตรวจสอบได้ทุกขั้นตอน",
-    whatILearned:
-      "เชี่ยวชาญการพัฒนา Nuxt 3 (Vue 3 Composition API), Pinia, Tailwind CSS, การประยุกต์ใช้ Generative AI (Google Gemini SDK) ในงานซอฟต์แวร์จริง, การออกแบบ Relational Database บน PostgreSQL (Supabase), Express.js REST API, LINE Messaging API Webhook & Flex Message และ Docker Deployment",
-  },
-
-  // 2) Government compliance
-  {
-    id: "disabled-persons-reporting",
-    title: "Disabled Persons Employment Report System",
-    titleTh: "ระบบส่งรายงานการจ้างงานคนพิการ ตามมาตรา 33 และ 35 (ระบบบริการภาครัฐ)",
-    category: "ระบบภาครัฐและองค์กร (Government & Enterprise)",
-    categoryFilter: "government",
-    oneLiner:
-      "ระบบรายงานการปฏิบัติตามกฎหมายการจ้างงานคนพิการสำหรับสถานประกอบการและนิติบุคคลทั่วประเทศ เพื่อยื่นเอกสารและตรวจสอบสิทธิ์ตามมาตรา 33 และ 35",
+    id: "disabled-employment-system",
+    title: "Disabled Persons Employment Report Submission System",
+    headerTitle: "ระบบยื่นรายงานการจ้างงานคนพิการ (ม.33 & ม.35)",
+    headerMeta: "ระบบบริการภาครัฐ • กระทรวงการพัฒนาสังคมฯ (พม.)",
+    storyHeadline: "ระบบบริการภาครัฐสำหรับสถานประกอบการและนิติบุคคลทั่วประเทศ",
+    storyDescription:
+      "เว็บพอร์ทัลบริการภาครัฐที่เปลี่ยนขั้นตอนการยื่นรายงานการจ้างงานคนพิการ (ม.33 & ม.35) จากเอกสารกระดาษมาเป็นระบบออนไลน์ เพื่อช่วยลดภาระของบริษัททั่วประเทศที่ไม่ต้องเดินทางมายื่นเอกสารด้วยตัวเอง โดยออกแบบระบบให้กรอกข้อมูลเป็นลำดับขั้นตอน (Step-by-Step) มีระบบตรวจสอบเลขนิติบุคคล 13 หลักอัตโนมัติ และลากไฟล์หลักฐานมาวางได้ทันที ช่วยให้สถานประกอบการยื่นเรื่องได้สะดวกรวดเร็ว และเจ้าหน้าที่ตรวจสอบความถูกต้องได้ง่ายขึ้นกว่าเดิม",
+    caption: "ภาพจากระบบบริการภาครัฐ • พอร์ทัลการยื่นรายงานและตรวจสอบเอกสาร",
+    actionLinkText: "ขยายดูหน้าจอระบบ ↗",
+    company: "MG Solution",
+    organization: "MG Solution",
+    position: "UX/UI Designer & Full-Stack Developer",
     role: "UX/UI Designer & Full-Stack Developer",
-    year: "2024 - 2025",
-    type: "โปรเจกต์พัฒนาระบบภาครัฐ (Software House Client Engagement)",
-    tech: ["Vue.js", "Nuxt.js", "Lumen (Laravel)", "MySQL", "Figma", "REST API"],
-    previewImage: "",
-    accentColor: "#1a46a0",
-    badge: "โครงการภาครัฐ (Government Project)",
-    statusType: "live",
-    statusText: "พัฒนาและใช้งานจริง (Government Production)",
+    period: "May 2024 – Sep 2025",
+    employment: "Project Engagement",
+    projectType: "Government",
+    badge: "Government Application",
+    accentColor: "#0284c7",
     overview:
-      "ระบบบริการภาครัฐที่มีความสำคัญสูง พัฒนาขึ้นเพื่อให้สถานประกอบการและนิติบุคคลหลายพันแห่งทั่วประเทศสามารถยื่นรายงานการจ้างงานคนพิการประจำปีตามกฎหมายแรงงาน ผ่านระบบออนไลน์ได้อย่างถูกต้องและปลอดภัย ทำงานร่วมกับทีมพัฒนาในบริษัท Software House ภายใต้การดูแลของ Senior Project Lead",
-    problem:
-      "เดิมกระบวนการยื่นรายงานต้องใช้เอกสารกระดาษและการเดินทางมาที่ศูนย์ราชการ ทำให้เกิดความล่าช้าในการตรวจสอบ เอกสารตกหล่น และเจ้าหน้าที่ภาครัฐต้องรับภาระงานเอกสารจำนวนมหาศาลในช่วงครบกำหนดการยื่น",
-    businessRequirements: [
-      "ระบบตรวจสอบข้อมูลนิติบุคคลอัตโนมัติผ่านเลขทะเบียนนิติบุคคล 13 หลัก",
-      "กระบวนการยื่นเอกสารแบบ Step-by-Step เป็นขั้นตอน (ร่างข้อมูล → ยื่นคำขอ → รอเจ้าหน้าที่ตรวจสอบ → อนุมัติ)",
-      "ระบบอัปโหลดเอกสารหลักฐานแบบ Drag-and-Drop รองรับไฟล์ PDF ขนาดใหญ่",
-      "การรักษาความปลอดภัยข้อมูลส่วนบุคคล (PDPA) ด้วยการปกปิดข้อมูลสำคัญและควบคุมสิทธิ์การเข้าถึง",
-      "บันทึกประวัติการแก้ไข (Audit Trail) ทุกขั้นตอน ทั้งฝั่งผู้ประกอบการและเจ้าหน้าที่ผู้ตรวจ",
+      "A government web application for managing employment reporting and registration workflows.",
+    description:
+      "ระบบบริการภาครัฐสำหรับสถานประกอบการและนิติบุคคลทั่วประเทศ เพื่อยื่นรายงานการปฏิบัติตามกฎหมายการจ้างงานคนพิการ (มาตรา 33 และ 35) ช่วยเปลี่ยนกระบวนการยื่นเอกสารกระดาษให้เป็นระบบดิจิทัลแบบ Step-by-Step พร้อมระบบตรวจสอบความถูกต้องและออกเอกสารรับรอง",
+    responsibilities: [
+      "UX/UI Design: gathered client requirements and designed user-friendly interfaces and multi-step workflows on Figma.",
+      "Frontend Development: built responsive web portal with Vue.js, dynamic stepper forms, and client-side validation.",
+      "Backend Development: developed high-performance RESTful APIs using PHP (Lumen) with secure MySQL database transactions.",
+      "Requirements Analysis: analyzed government compliance regulations (Sections 33 & 35) and converted to technical specifications.",
+      "API Integration: integrated 13-digit juristic identification lookup for instant enterprise data verification.",
+      "Registration & Verification Workflows: implemented drag-and-drop evidence file uploads and employer verification.",
     ],
-    myResponsibility: [
-      "ร่วมประชุมรับฟัง Requirement กับ Project Lead และหน่วยงานภาครัฐ เพื่อแปลงกฎหมายและขั้นตอนงานเป็นระบบดิจิทัล",
-      "ออกแบบ Wireframe, User Flow และ Interactive Prototype บน Figma ทั้งหมดกว่า 18+ หน้าจอ",
-      "พัฒนา Frontend ด้วย Vue.js / Nuxt.js (ระบบล็อกอิน, ฟอร์มกรอกข้อมูลหลายขั้นตอน, แดชบอร์ดติดตามสถานะ)",
-      "สร้างระบบอัปโหลดเอกสารแบบ Drag-and-Drop พร้อมตรวจสอบประเภทไฟล์ แสดงสถานะการอัปโหลด และบีบอัดไฟล์",
-      "พัฒนา Backend RESTful API ด้วย Lumen (Laravel Framework) เพื่อบันทึกข้อมูลเอกสาร สถานะ และเชื่อมต่อ MySQL",
-      "เชื่อมต่อระบบตรวจสอบข้อมูลเลขทะเบียนนิติบุคคล 13 หลัก เพื่อดึงข้อมูลสถานประกอบการอัตโนมัติ",
+    tech: ["Vue.js", "PHP (Lumen)", "MySQL", "RESTful APIs", "Figma", "Tailwind CSS"],
+    screenshots: [
+      {
+        id: "disabled-1",
+        title: "Government Compliance Portal",
+        caption: "13-Digit Juristic Verification & Step-by-Step Report Submission",
+        path: "images/projects/disabled-employment/overview.webp",
+        fallbackIcon: "bi-shield-check",
+        fallbackType: "government",
+      },
+      {
+        id: "disabled-2",
+        title: "Drag-and-Drop Document Verification",
+        caption: "Secure Evidence Upload & Employer Review Interface",
+        path: "images/projects/disabled-employment/dashboard.webp",
+        fallbackIcon: "bi-cloud-arrow-up-fill",
+        fallbackType: "government",
+      },
     ],
-    workflow: [
-      { step: "01", name: "ตรวจสอบนิติบุคคล (Juristic Verification)", desc: "กรอกเลข 13 หลัก ระบบจะดึงข้อมูลบริษัทและตรวจสอบสิทธิ์การยื่นรายงานโดยอัตโนมัติ" },
-      { step: "02", name: "คำนวณสัดส่วนการจ้างงาน (Quota Calculation)", desc: "ระบบคำนวณจำนวนคนพิการที่ต้องจ้างตามสัดส่วนจำนวนพนักงานของบริษัทโดยอัตโนมัติ" },
-      { step: "03", name: "แนบเอกสารหลักฐาน (Evidence Submission)", desc: "อัปโหลดสัญญาจ้างงาน บัตรประจำตัวคนพิการ และเอกสารหลักฐานที่เกี่ยวข้องแบบ Drag-and-Drop" },
-      { step: "04", name: "เจ้าหน้าที่ตรวจสอบและอนุมัติ (Officer Verification)", desc: "เจ้าหน้าที่ภาครัฐตรวจทานข้อมูล แจ้งให้แก้ไขเพิ่มเติม หรือออกเอกสารรับรองเมื่อผ่านการอนุมัติ" },
-    ],
-    solution:
-      "สร้างเว็บพอร์ทัลที่ใช้งานง่าย มีคำแนะนำทีละขั้นตอน ตรวจสอบความถูกต้องของข้อมูลแบบ Real-time คำนวณสัดส่วนอัตโนมัติ และมีระบบจัดการสำหรับเจ้าหน้าที่ภาครัฐที่ช่วยลดเวลาการพิจารณาลงอย่างเห็นได้ชัด",
-    keyFeatures: [
-      { title: "ค้นหาข้อมูลนิติบุคคล 13 หลัก", desc: "ดึงชื่อสถานประกอบการ ที่อยู่จดทะเบียน และประเภทธุรกิจโดยอัตโนมัติผ่าน API" },
-      { title: "ระบบอัปโหลดเอกสารความปลอดภัยสูง", desc: "รองรับการอัปโหลดไฟล์ขนาดใหญ่ ตรวจสอบนามสกุลไฟล์ ป้องกันไฟล์ซ้ำ และบีบอัดไฟล์" },
-      { title: "ระบบติดตามสถานะคำขอ (Stepper)", desc: "แสดงสถานะการพิจารณาชัดเจน พร้อมระบบแจ้งเตือนข้อคิดเห็นจากเจ้าหน้าที่เมื่อต้องแก้ไข" },
-      { title: "ระบบกำหนดสิทธิ์ตามบทบาท (RBAC)", desc: "แยกสิทธิ์การใช้งานระหว่างผู้ประกอบการ, เจ้าหน้าที่เขต/จังหวัด และผู้ดูแลระบบส่วนกลาง" },
-    ],
-    technicalImplementation: {
-      frontend: "Vue.js 3 / Nuxt.js ร่วมกับ Pinia State Management, Modular Component Library และ Custom Form Validation",
-      backend: "Lumen (PHP Micro-Framework) พัฒนา REST API ประสิทธิภาพสูง รองรับโหลดการยื่นเอกสารพร้อมกัน",
-      database: "MySQL พร้อมการทำ Indexing ตารางนิติบุคคลและการจัดการ Transaction อย่างปลอดภัย",
-      integration: "เชื่อมต่อ Service ตรวจสอบเลขนิติบุคคลภาครัฐ และระบบจัดเก็บไฟล์ความปลอดภัยสูง",
-    },
-    challenges:
-      "การจัดการโครงสร้างสถานประกอบการที่มีความซับซ้อน (เช่น บริษัทแม่ vs สาขา) และการจัดการไฟล์เอกสาร PDF จำนวนมาก แก้ไขโดยออกแบบระบบบีบอัดไฟล์ฝั่ง Client และคิวการอัปโหลดแบบ Asynchronous",
-    result:
-      "เปลี่ยนกระบวนการยื่นเอกสารกระดาษสู่ระบบดิจิทัล 100% ลดระยะเวลาการรอคอยและการเดินทางของสถานประกอบการ และเพิ่มความโปร่งใสตรวจสอบได้ทุกขั้นตอน",
-    whatILearned:
-      "ได้เรียนรู้การพัฒนาระบบที่มีความซับซ้อนทางกฎหมายและมาตรฐานภาครัฐ, ความปลอดภัยตามหลัก PDPA, การจัดการฟอร์มข้อมูลขนาดใหญ่ใน Vue.js และการทำงานร่วมกับผู้มีส่วนได้ส่วนเสียหลายฝ่าย",
   },
 
   // 3) Gold Pawn System
   {
     id: "gold-pawn-system",
-    title: "Gold Pawn & Contract Management Platform",
-    titleTh: "ระบบจำนำทองและการจัดการสัญญา (FinTech System)",
-    category: "ระบบบริหารธุรกิจ (Business Systems)",
-    categoryFilter: "business",
-    oneLiner:
-      "ระบบปฏิบัติการภายในสำหรับพนักงานร้านจำนำทอง เพื่อบริหารจัดการการรับจำนำ คำนวณดอกเบี้ยตามงวด บันทึกภาพยืนยันตัวตน (KYC) และต่ออายุสัญญา",
+    title: "Gold Pawn System",
+    headerTitle: "ระบบบริหารงานร้านทองและรับจำนำ (Gold Pawn POS)",
+    headerMeta: "FinTech Operations • ระบบบริหารงานเคาน์เตอร์ POS",
+    storyHeadline: "จัดการงานเคาน์เตอร์ คำนวณราคาทองและดอกเบี้ยอัตโนมัติ",
+    storyDescription:
+      "ระบบเคาน์เตอร์ POS สำหรับร้านรับจำนำทอง สร้างขึ้นมาเพื่อแทนที่การจดบันทึกและคำนวณด้วยมือที่เสี่ยงต่อความผิดพลาด ระบบจะช่วยคำนวณราคารับจำนำตามความบริสุทธิ์และน้ำหนักทองแบบเรียลไทม์ พร้อมคิดดอกเบี้ยตามงวดให้อัตโนมัติ รวมถึงมีระบบถ่ายภาพลูกค้า (KYC) ผ่านเว็บแคมและพิมพ์ตั๋วจำนำบาร์โค้ด ช่วยให้พนักงานบริการหน้าร้านได้ไวขึ้น ลดข้อผิดพลาดเรื่องตัวเลขให้เป็นศูนย์ และตรวจสอบย้อนหลังได้อย่างโปร่งใส",
+    caption: "ภาพจากระบบเคาน์เตอร์ POS • ระบบจำนำและคำนวณดอกเบี้ย",
+    actionLinkText: "ขยายดูหน้าจอระบบ ↗",
+    company: "MG Solution",
+    organization: "MG Solution",
+    position: "UX/UI Designer & Frontend Developer",
     role: "UX/UI Designer & Frontend Developer",
-    year: "2024",
-    type: "โปรเจกต์พัฒนาซอฟต์แวร์ภาคธุรกิจการเงิน (FinTech Client Engagement)",
-    tech: ["Vue.js", "Tailwind CSS", "Figma", "REST APIs", "Webcam KYC API"],
-    previewImage: "",
-    accentColor: "#D97706",
-    badge: "ระบบการเงิน (FinTech System)",
-    statusType: "live",
-    statusText: "พัฒนาและใช้งานจริง (Client Delivered)",
+    period: "Apr 2024 – Dec 2024",
+    employment: "Private Sector Client Project",
+    projectType: "Private Sector",
+    badge: "FinTech Operations",
+    accentColor: "#d97706",
     overview:
-      "เว็บแอปพลิเคชันที่มีความปลอดภัยสูง ออกแบบมาสำหรับพนักงานหน้าเคาน์เตอร์ของร้านจำนำทอง ช่วยคำนวณราคารับจำนำตามน้ำหนักและความบริสุทธิ์ของทองคำ คำนวณตารางดอกเบี้ยอัตโนมัติ ถ่ายภาพยืนยันตัวตนลูกค้าผ่านกล้องเว็บแคม และจัดการระบบต่อดอกเบี้ย/ไถ่ถอนทอง",
-    problem:
-      "เดิมร้านทองใช้สมุดจดและตั๋วจำนำกระดาษ คำนวณดอกเบี้ยด้วยมือ ทำให้เกิดข้อผิดพลาดในการคิดดอกเบี้ยตามวันเวลาที่ผันผวน เสี่ยงต่อการปลอมแปลงเอกสาร และใช้เวลาในการทำรายการหน้าเคาน์เตอร์นาน",
-    businessRequirements: [
-      "คำนวณวงเงินรับจำนำทันทีตามน้ำหนักทอง ความบริสุทธิ์ (เช่น 96.5% หรือ 99.9%) และราคากลางทองคำ",
-      "ระบบถ่ายภาพใบหน้าลูกค้าและบัตรประชาชนผ่านกล้องเว็บแคมที่หน้าเคาน์เตอร์เพื่อทำ KYC",
-      "คำนวณดอกเบี้ยรายเดือน ค่าปรับล่าช้า และแจ้งเตือนระยะเวลาครบกำหนดต่อสัญญาอัตโนมัติ",
-      "พิมพ์ตั๋วจำนำพร้อมบาร์โค้ด และสแกน QR Code เพื่อตรวจสอบยอดหนี้ได้อย่างรวดเร็ว",
+      "A web application supporting gold pawn business operations and internal management workflows.",
+    description:
+      "เว็บแอปพลิเคชันสำหรับบริหารงานเคาน์เตอร์ของร้านรับจำนำทอง ช่วยคำนวณราคารับจำนำตามความบริสุทธิ์และน้ำหนักทอง คำนวณตารางดอกเบี้ยตามงวดอัตโนมัติ ออกตั๋วจำนำพร้อมบาร์โค้ด และถ่ายภาพยืนยันตัวตนลูกค้า (KYC) ผ่านกล้องเว็บแคม",
+    responsibilities: [
+      "UX/UI Design: created intuitive point-of-sale interface and design system in Figma to minimize operator errors.",
+      "Frontend Development: developed interactive counter interface with Vue.js for high-speed operation.",
+      "Workflow Design: structured end-to-end pawn appraisal, ticket printing, renewal, and redemption workflows.",
+      "API Integration: integrated RESTful APIs for real-time transaction recording and database persistence.",
+      "File Upload & Data Validation: implemented webcam customer KYC verification, drag-and-drop document uploads, and dynamic interest calculation.",
     ],
-    myResponsibility: [
-      "ศึกษาเงื่อนไขทางธุรกิจและข้อกำหนดทางกฎหมายการคิดอัตราดอกเบี้ยของโรงรับจำนำ",
-      "ออกแบบ Design System และหน้าจอ UX/UI บน Figma ที่เน้นความชัดเจน ใช้งานง่าย และลดข้อผิดพลาดในการป้อนตัวเลข",
-      "พัฒนาโมดูลหลักบน Vue.js: ระบบล็อกอินพนักงาน, ลงทะเบียนลูกค้า, บันทึกการรับฝาก/ไถ่ถอน, ถ่ายภาพ KYC และสมุดบัญชีจำนำ",
-      "สร้างระบบคำนวณตัวเลขทางการเงินแบบ Real-time ที่อัปเดตยอดดอกเบี้ยและยอดชำระทันทีเมื่อเปลี่ยนวันที่หรืออัตราดอกเบี้ย",
-      "เชื่อมต่อ RESTful API สำหรับบันทึกรายการธุรกรรมและข้อมูลสัญญาจำนำลงฐานข้อมูล",
+    tech: ["Vue.js", "RESTful APIs", "Figma", "Tailwind CSS", "JavaScript"],
+    screenshots: [
+      {
+        id: "gold-1",
+        title: "Gold Pawn Counter Operations",
+        caption: "Real-time Gold Valuation & Dynamic Interest Schedule Calculator",
+        path: "images/projects/gold-pawn/dashboard.webp",
+        fallbackIcon: "bi-cash-coin",
+        fallbackType: "fintech",
+      },
+      {
+        id: "gold-2",
+        title: "Webcam KYC & Ticket Generation",
+        caption: "Identity Verification & Barcode Pawn Ticket Management",
+        path: "images/projects/gold-pawn/overview.webp",
+        fallbackIcon: "bi-camera-video-fill",
+        fallbackType: "fintech",
+      },
     ],
-    workflow: [
-      { step: "01", name: "ยืนยันตัวตนลูกค้า (Customer KYC)", desc: "พนักงานบันทึกข้อมูลลูกค้าและถ่ายภาพใบหน้า/บัตรผ่านกล้องเว็บแคมที่หน้าเคาน์เตอร์" },
-      { step: "02", name: "ประเมินราคาทอง (Gold Appraisal)", desc: "ระบุน้ำหนักทอง เปอร์เซ็นต์ความบริสุทธิ์ และสภาพสินค้า ระบบจะคำนวณวงเงินรับจำนำสูงสุดให้ทันที" },
-      { step: "03", name: "ออกสัญญาจำนำ (Contract Issue)", desc: "พิมพ์ตั๋วจำนำที่มีรายละเอียดตารางดอกเบี้ย บาร์โค้ด และเงื่อนไขสัญญาอย่างชัดเจน" },
-      { step: "04", name: "ต่อดอกเบี้ย / ไถ่ถอน (Renewal & Redeem)", desc: "บันทึกการชำระดอกเบี้ยรายงวด ขยายเวลาสัญญา หรือทำเรื่องไถ่ถอนทองคืนเมื่อชำระครบ" },
-    ],
-    solution:
-      "สร้างระบบบริหารงานหน้าเคาน์เตอร์ที่แม่นยำ ป้องกันการคิดเลขผิดพลาด มีระบบบันทึกรูปถ่ายยืนยันตัวตน และจัดการสัญญาได้อย่างเป็นระบบ",
-    keyFeatures: [
-      { title: "ระบบคำนวณดอกเบี้ยอัตโนมัติ", desc: "คำนวณดอกเบี้ยตามเพดานที่กฎหมายกำหนด วันผ่อนผัน และค่าธรรมเนียมอย่างแม่นยำถึงเศษสตางค์" },
-      { title: "โมดูลถ่ายภาพ KYC ผ่านเว็บแคม", desc: "เชื่อมต่อกล้องเพื่อบันทึกภาพถ่ายยืนยันตัวตนลูกค้าลงในระบบได้ทันทีโดยไม่ต้องใช้โปรแกรมแยก" },
-      { title: "ระบบต่อสัญญาและออกใบเสร็จ", desc: "ต่ออายุสัญญาจำนำได้ในคลิกเดียว พร้อมออกใบเสร็จรับเงินและอัปเดตสถานะสัญญาใหม่อัตโนมัติ" },
-      { title: "ระบบติดตามคลังทองที่รับจำนำ", desc: "ระบุตำแหน่งที่เก็บทองในตู้เซฟ และแสดงสถานะสินค้า (ปกติ, เกินกำหนด, ไถ่ถอนแล้ว, หลุดจำนำ)" },
-    ],
-    technicalImplementation: {
-      frontend: "Vue.js พร้อม Custom Components สำหรับฟอร์มการเงิน, Formatters ตัวเลข และการจัดหน้าจอที่รวดเร็ว",
-      backend: "RESTful JSON API พร้อมการเข้ารหัสข้อมูลทางการเงินและตรวจสอบความถูกต้องของยอดเงิน",
-      database: "ฐานข้อมูลเชิงสัมพันธ์จัดเก็บข้อมูลลูกค้า, รายการทอง, สัญญาจำนำ และประวัติการจ่ายดอกเบี้ย",
-      integration: "Browser MediaDevices API สำหรับเปิดกล้องเว็บแคม และการจัดฟอร์แมตเอกสารสำหรับเครื่องพิมพ์ตั๋วจำนำ",
-    },
-    challenges:
-      "การรักษาความถูกต้องของตัวเลขทางการเงินให้ตรงตามกฎหมาย และการป้องกันพนักงานป้อนวันที่ผิดพลาด แก้ไขโดยการทำ Frontend Constraint Validation และระบบคำนวณสองชั้น (Double Check)",
-    result:
-      "ช่วยลดเวลาในการทำรายการหน้าเคาน์เตอร์ลงกว่า 60% ลดข้อผิดพลาดในการคิดดอกเบี้ยเป็นศูนย์ และช่วยให้เจ้าของร้านตรวจสอบภาพรวมการเงินได้แบบเรียลไทม์",
-    whatILearned:
-      "ได้ความรู้เชิงลึกเกี่ยวกับระบบงานด้าน FinTech, การพัฒนาหน้าจอที่ต้องการความแม่นยำสูง, การใช้งาน Web Camera API และการออกแบบ UX สำหรับพนักงานที่ต้องทำงานแข่งกับเวลา",
   },
 
-  // 4) E-payment
+  // 4) UTCC Lost & Found System
   {
-    id: "epayment-onboarding",
-    title: "E-Payment & Merchant Onboarding Portal",
-    titleTh: "ระบบชำระเงินออนไลน์และลงทะเบียนร้านค้า (FinTech Web Portal)",
-    category: "เว็บแอปพลิเคชัน (Web Applications)",
-    categoryFilter: "web",
-    oneLiner:
-      "เว็บพอร์ทัลระบบชำระเงินออนไลน์ พร้อมระบบ Onboarding สมัครสมาชิกร้านค้าแบบเป็นขั้นตอน ระบบกรองและตรวจสอบรายการธุรกรรม และหน้าจอชำระเงิน",
-    role: "UX/UI Designer & Frontend Developer",
-    year: "2024",
-    type: "โปรเจกต์พัฒนาระบบชำระเงิน (FinTech Client Engagement)",
-    tech: ["Vue.js", "JavaScript (ES6+)", "Figma", "Lumen API", "CSS Modules"],
-    previewImage: "",
-    accentColor: "#059669",
-    badge: "ระบบชำระเงิน (Payment Solution)",
-    statusType: "demo",
-    statusText: "สร้างขึ้น (ไม่ได้นำไปใช้งานจริง / Demo Portal)",
+    id: "utcc-lost-found",
+    title: "UTCC Lost & Found System",
+    headerTitle: "ระบบจัดการของหาย มหาวิทยาลัยหอการค้าไทย (UTCC Lost & Found)",
+    headerMeta: "University System • กองการศึกษาและกิจการนักศึกษา มกค.",
+    storyHeadline: "รวมศูนย์ข้อมูลของหาย เชื่อมต่อ AI วิเคราะห์จับคู่และแจ้งเตือนผ่าน LINE OA",
+    storyDescription:
+      "ระบบรวมศูนย์จัดการของหายและ Staff Portal สำหรับดูแลตู้ล็อกเกอร์ในมหาวิทยาลัย พัฒนาขึ้นมาเพื่อแก้ปัญหาของหายตกค้างสะสมและตามหาเจ้าของยาก โดยผสาน AI (Google Gemini) เข้ามาช่วยวิเคราะห์และจับคู่ลักษณะของหายกับคำขอรับคืนอัตโนมัติ เมื่อมีของที่ตรงกัน ระบบจะแจ้งเตือนเข้า LINE ของนักศึกษาทันที ช่วยให้เจ้าหน้าที่จัดการสต็อกของหายได้เป็นระเบียบ และส่งของคืนถึงมือนักศึกษาได้เร็วขึ้นอย่างเห็นได้ชัด",
+    caption: "ภาพจากระบบงานจริง • พอร์ทัลเจ้าหน้าที่และการแจ้งเตือนอัตโนมัติ",
+    actionLinkText: "ขยายดูหน้าจอระบบ ↗",
+    company: "UTCC Student Affairs Office",
+    organization: "University of the Thai Chamber of Commerce",
+    position: "UX/UI Designer & Full-Stack Developer",
+    role: "UX/UI Designer & Full-Stack Developer",
+    period: "May 2024 – Sep 2025",
+    employment: "University Capstone / Campus System",
+    projectType: "University Project",
+    badge: "University Project",
+    accentColor: "#2563eb",
     overview:
-      "โปรเจกต์เน้นการพัฒนา Frontend เพื่อส่งมอบประสบการณ์การสมัครสมาชิกร้านค้า (Merchant Onboarding) และแดชบอร์ดติดตามรายการชำระเงินที่เชื่อมต่อกับระบบ Payment Engine ของบริษัท โดยพัฒนาขึ้นเพื่อการทดสอบและสาธิตกระบวนการ (ไม่ได้นำไปใช้งานจริง)",
-    problem:
-      "ร้านค้ามักพบปัญหาฟอร์มการสมัครบริการเชื่อมต่อระบบชำระเงินที่ยาว ซับซ้อน และไม่แจ้งเตือนข้อผิดพลาดให้ชัดเจน ทำให้มีอัตราการยกเลิกการสมัครกลางคันสูง",
-    businessRequirements: [
-      "ระบบสมัครสมาชิกร้านค้าแบบหลายขั้นตอน (Wizard) ที่เข้าใจง่ายและตรวจสอบข้อมูลแบบ Dynamic",
-      "ตารางแสดงประวัติรายการชำระเงิน พร้อมระบบค้นหาแบบละเอียด กรองตามช่วงเวลา และส่งออกข้อมูล",
-      "สถานะ UI ที่สมบูรณ์แบบ เช่น Loading Skeletons, หน้าจอเมื่อไม่มีข้อมูล (Empty States) และการแจ้งเตือนสำเร็จ/ผิดพลาด",
-      "รองรับการใช้งานบนทุกอุปกรณ์ ทั้งโทรศัพท์มือถือ แท็บเล็ต และคอมพิวเตอร์",
+      "A web application developed for the university's Student Affairs Office to manage lost-and-found items and support item tracking and verification.",
+    description:
+      "ระบบบริหารจัดการของหายและทรัพย์สินตกหล่นแบบครบวงจรสำหรับมหาวิทยาลัยหอการค้าไทย (UTCC) พัฒนาเพื่อรวมศูนย์ข้อมูลของกองการศึกษาและกิจการนักศึกษา ผสานผู้ช่วย AI วิเคราะห์จับคู่ของหาย (Google Gemini AI) และแจ้งเตือนผ่าน LINE Official Account",
+    responsibilities: [
+      "UX/UI Design: designed modern Staff-Only Portal and student interfaces in Figma with Tailwind CSS.",
+      "Full-Stack Development: built Staff-Only Portal with Nuxt 3 & Vue 3 and backend REST APIs with Node.js & Express.js.",
+      "Staff Management: implemented role-based permissions (ADMIN / STAFF), locker grid management, and approval workflows.",
+      "Lost Item Tracking: built database schema on Supabase (PostgreSQL) and automated AI Smart Matching with Google Gemini.",
+      "Item Verification: created claim verification procedures, audit logs, and instant student push notifications via LINE OA.",
     ],
-    myResponsibility: [
-      "ออกแบบหน้าจอ UI ทั้งหมดบน Figma ตามมาตรฐานการออกแบบของระบบ FinTech สมัยใหม่",
-      "พัฒนาหน้าบ้านด้วย Vue.js จัดการ Wizard Stepper, Form State และตารางแสดงผลข้อมูลขนาดใหญ่",
-      "เชื่อมต่อ REST API พัฒนาด้วย Lumen เพื่อยืนยันตัวตน บันทึกข้อมูลร้านค้า และดึงรายการธุรกรรม",
-      "ปรับแต่ง Micro-interactions, Responsive Sidebar, Modal Dialogs และระบบแจ้งเตือน Toast",
+    tech: ["Nuxt 3", "Vue 3", "Node.js", "Express.js", "Supabase", "Gemini AI", "LINE OA", "Docker"],
+    screenshots: [
+      {
+        id: "utcc-1",
+        title: "UTCC Lost & Found Staff Portal",
+        caption: "Locker Grid Management & Real-time Item Intake Dashboard",
+        path: "images/projects/utcc-lost-found/dashboard.webp",
+        fallbackIcon: "bi-box-seam-fill",
+        fallbackType: "university",
+      },
+      {
+        id: "utcc-2",
+        title: "AI Smart Matching & LINE Notification",
+        caption: "Google Gemini Semantic Matching & LINE OA Flex Messages",
+        path: "images/projects/utcc-lost-found/overview.webp",
+        fallbackIcon: "bi-stars",
+        fallbackType: "ai",
+      },
     ],
-    workflow: [
-      { step: "01", name: "ลงทะเบียนข้อมูลร้านค้า (Merchant Profile)", desc: "กรอกข้อมูลธุรกิจ เอกสารจดทะเบียน บัญชีธนาคารสำหรับรับเงิน และตั้งค่าความปลอดภัย" },
-      { step: "02", name: "สร้างและทดสอบ API Key (API Credentials)", desc: "สร้างคีย์ Sandbox สำหรับทดสอบระบบชำระเงิน และตั้งค่า Webhook URL รับข้อมูล" },
-      { step: "03", name: "ตรวจสอบรายการเงินเข้า (Transaction Feed)", desc: "ติดตามสถานะการชำระเงินของลูกค้า ยอดเงินสุทธิ และสรุปยอดที่พร้อมโอนเข้าบัญชี" },
-    ],
-    solution:
-      "ส่งมอบระบบพอร์ทัลสำหรับร้านค้าที่ทันสมัย ใช้งานสะดวก ขั้นตอนการสมัครเข้าใจง่าย และมีเครื่องมือค้นหารายการชำระเงินที่รวดเร็วและแม่นยำ",
-    keyFeatures: [
-      { title: "ฟอร์มลงทะเบียนแบบ Wizard Stepper", desc: "ฟอร์มแบ่งขั้นตอนพร้อมบันทึกสถานะชั่วคราว และตรวจสอบความถูกต้องของข้อมูลในแต่ละขั้นตอนทันที" },
-      { title: "ตารางข้อมูลธุรกรรมค้นหาแบบเรียลไทม์", desc: "ค้นหาด้วย Transaction ID, สถานะการชำระเงิน หรือช่องทางการจ่ายเงิน พร้อมระบบหน่วงเวลา (Debounce)" },
-      { title: "หน้าต่างดูรายละเอียดสลิป (Modal)", desc: "แสดงรายละเอียดค่าธรรมเนียม ยอดเงินสุทธิ และ Log การทำรายการอย่างละเอียด" },
-    ],
-    technicalImplementation: {
-      frontend: "Vue.js พร้อมสถาปัตยกรรมแบบ Modular Component, Custom Directives และ Scoped CSS",
-      backend: "เชื่อมต่อบริการ REST API จาก Lumen Backend สำหรับดึงข้อมูล Stream ธุรกรรม",
-      database: "โครงสร้างข้อมูลสำหรับบัญชีร้านค้า, API Credentials และประวัติ Transaction Logs",
-      integration: "ระบบ Token-based Authentication และระบบจำลองการยิง Webhook เพื่อทดสอบ",
-    },
-    challenges:
-      "การออกแบบตารางข้อมูลที่มีรายละเอียดสูงให้ยังคงอ่านง่ายและใช้งานสะดวกบนหน้าจอทุกขนาด แก้ไขโดยใช้ Sticky Headers, แถวรายละเอียดแบบพับเก็บได้ และ Badge แสดงสถานะ",
-    result:
-      "ส่งมอบเป็น Demo Portal ที่สมบูรณ์แบบ แสดงให้เห็นถึงทักษะด้าน Frontend Form Validation และการจัดการตารางข้อมูลธุรกรรม",
-    whatILearned:
-      "เข้าใจรูปแบบ UX ของระบบ FinTech มากยิ่งขึ้น, การจัดการ Performance ของตารางข้อมูลขนาดใหญ่ และการสร้าง Design System ที่ยืดหยุ่น",
-  },
-
-  // 5) Dormitory Management
-  {
-    id: "dormitory-management-bi",
-    title: "Dormitory & Apartment Management Platform (Mock BI)",
-    titleTh: "ระบบจัดการหอพักและวิเคราะห์ข้อมูลธุรกิจ (Mock BI System)",
-    category: "ระบบบริหารธุรกิจ (Business Systems)",
-    categoryFilter: "business",
-    oneLiner:
-      "ระบบบริหารจัดการหอพักและอพาร์ตเมนต์ พร้อมแดชบอร์ด BI คำนวณค่าน้ำ-ค่าไฟตามมิเตอร์อัตโนมัติ ออกใบแจ้งหนี้ และวิเคราะห์อัตราการเข้าพัก",
-    role: "Full-Stack Developer & Database Architect",
-    year: "2024",
-    type: "โปรเจกต์พัฒนาระบบธุรกิจส่วนตัว (Self-Initiated Business Engineering Project)",
-    tech: ["PHP", "MySQL", "JavaScript", "Bootstrap", "Chart.js", "CSV Export"],
-    previewImage: "",
-    accentColor: "#7C3AED",
-    badge: "ระบบบริหาร & BI (Operations & BI)",
-    statusType: "in-development",
-    statusText: "สร้างขึ้น (อยู่ในช่วงพัฒนา / In Development)",
-    overview:
-      "ระบบบริหารจัดการหอพักและอพาร์ตเมนต์พร้อมแดชบอร์ด Business Intelligence จำลองการทำงานจริงของธุรกิจอสังหาริมทรัพย์เพื่อเช่า คำนวณค่าสาธารณูปโภคอัตโนมัติ จัดการสัญญาเช่า และติดตามสถานะการชำระเงิน โดยสร้างขึ้นและอยู่ในช่วงพัฒนาอย่างต่อเนื่อง",
-    problem:
-      "ผู้ดูแลหอพักต้องเสียเวลาคำนวณผลต่างมิเตอร์น้ำ-ไฟด้วยตนเอง เขียนใบแจ้งหนี้กระดาษ ติดตามเงินมัดจำ และรวบรวมรายงานการเข้าพักด้วยความยากลำบาก",
-    businessRequirements: [
-      "จัดการสต็อกห้องพักหลายอาคาร หลายชั้น พร้อมแสดงสถานะห้องว่างและห้องซ่อมบำรุงแบบเรียลไทม์",
-      "บริหารจัดการสัญญาเช่าของผู้เช่า (ย้ายเข้า, ต่อสัญญา, หักเงินมัดจำ, สรุปยอดเงินคืนเมื่อย้ายออก)",
-      "ระบบคำนวณค่าน้ำ-ค่าไฟแบบขั้นบันไดอัตโนมัติตามเลขมิเตอร์",
-      "แดชบอร์ดติดตามลูกหนี้ค้างชำระ พร้อมออกใบเสร็จและส่งออกข้อมูลเป็นไฟล์ CSV สำหรับงานบัญชี",
-      "กราฟ BI วิเคราะห์แนวโน้มอัตราการเข้าพัก คาดการณ์รายได้ และพฤติกรรมการใช้ไฟฟ้าน้ำประปา",
-    ],
-    myResponsibility: [
-      "ออกแบบสถาปัตยกรรมฐานข้อมูล MySQL ในระดับ Normalized มากกว่า 12 ตาราง (ห้องพัก, สัญญาเช่า, มิเตอร์, ใบแจ้งหนี้, การชำระเงิน, ผู้เช่า)",
-      "พัฒนาสคริปต์ Backend PHP สำหรับการทำ CRUD, สร้างใบแจ้งหนี้ประจำเดือนแบบ Batch และคำนวณยอดเงินรวม",
-      "พัฒนาแดชบอร์ดแสดงผลแบบ Interactive ด้วย Chart.js แสดงอัตราการเช่าและกระแสเงินสดรายเดือน",
-      "สร้างระบบส่งออกข้อมูลไฟล์ CSV สำหรับการตรวจสอบทางบัญชี",
-    ],
-    workflow: [
-      { step: "01", name: "ตั้งค่าห้องและสัญญา (Room & Tenant Setup)", desc: "จัดสรรห้องพักให้ผู้เช่า บันทึกเงินประกัน และกำหนดระยะเวลาตามสัญญาเช่า" },
-      { step: "02", name: "บันทึกเลขมิเตอร์ (Utility Metering)", desc: "ป้อนเลขมิเตอร์ปัจจุบัน ระบบจะนำไปหักลบกับเดือนก่อนเพื่อคำนวณหน่วยที่ใช้โดยอัตโนมัติ" },
-      { step: "03", name: "ออกใบแจ้งหนี้ (Invoice Generation)", desc: "สร้างใบแจ้งหนี้ค่าเช่า ค่าน้ำ ค่าไฟ และค่าบริการส่วนกลางประจำเดือนได้ในคลิกเดียว" },
-      { step: "04", name: "รับชำระและวิเคราะห์ BI (Payment & BI Trends)", desc: "บันทึกการรับชำระเงิน ติดตามยอดค้างชำระ และดูรายงานสรุปผลประกอบการผ่านกราฟ BI" },
-    ],
-    solution:
-      "โปรแกรมบริหารจัดการหอพักครบวงจร ช่วยลดงานเอกสารซ้ำซ้อน และเปลี่ยนข้อมูลการดำเนินงานให้เป็นแดชบอร์ดผู้บริหารที่เข้าใจง่าย",
-    keyFeatures: [
-      { title: "ระบบคำนวณมิเตอร์อัตโนมัติ", desc: "คำนวณหน่วยน้ำไฟทันทีที่กรอกตัวเลข พร้อมคิดเรทค่าบริการตามสัญญา" },
-      { title: "ระบบติดตามยอดค้างชำระ", desc: "แถบสีแจ้งเตือนห้องที่เกินกำหนดชำระ และแสดงยอดค้างชำระแยกตามรายการ" },
-      { title: "แดชบอร์ด BI สรุปผลประกอบการ", desc: "กราฟวิเคราะห์อัตราการเข้าพัก (Occupancy Rate) และแนวโน้มรายรับรายจ่าย" },
-      { title: "ออกใบแจ้งหนี้และส่งออก CSV", desc: "พิมพ์ใบเสร็จ/ใบแจ้งหนี้พร้อมรูปแบบมาตรฐาน และดาวน์โหลดไฟล์สรุปตัวเลขได้ทันที" },
-    ],
-    technicalImplementation: {
-      frontend: "HTML5, Vanilla JavaScript, Chart.js สำหรับการแสดงผลกราฟ และ Responsive CSS",
-      backend: "PHP สถาปัตยกรรมแบบ Structured พร้อมการใช้ PDO Parameterized Queries เพื่อความปลอดภัย",
-      database: "MySQL Schema พร้อม Foreign Keys, Database Transactions สำหรับการสร้างบิล และ Indexed Tables",
-      integration: "ระบบสร้างและส่งออกไฟล์ CSV สำหรับนำไปใช้งานต่อบน Excel",
-    },
-    challenges:
-      "การคำนวณเงินคืนมัดจำเมื่อผู้เช่าย้ายออกระหว่างเดือน พร้อมหักลบค่าน้ำ-ค่าไฟและค่าความเสียหาย แก้ไขโดยการเขียน Logic คำนวณแบบ Modular ใน PHP",
-    result:
-      "แสดงให้เห็นถึงความเข้าใจในการออกแบบสถาปัตยกรรมฐานข้อมูลเชิงสัมพันธ์ และการเปลี่ยนข้อมูลดิบให้กลายเป็นเครื่องมือ BI ที่ใช้งานได้จริง",
-    whatILearned:
-      "เพิ่มความเชี่ยวชาญด้าน Database Optimization, การทำ Indexing บน SQL, ความถูกต้องของตัวเลขทางการเงิน และการออกแบบระบบ BI",
-  },
-
-  // 6) 3D Graphics
-  {
-    id: "utcc-phobia-game",
-    title: "UTCC - Phobia (3D Computer Graphics Experience)",
-    titleTh: "เกม 3 มิติเชิงโต้ตอบสำหรับวิชาคอมพิวเตอร์กราฟิกส์ (Unreal Engine 5)",
-    category: "งาน 3 มิติและการโต้ตอบ (Interactive & 3D)",
-    categoryFilter: "other",
-    oneLiner:
-      "ประสบการณ์ 3 มิติเชิงโต้ตอบบน Unreal Engine 5 จำลองบรรยากาศสภาพแวดล้อมภายในมหาวิทยาลัย ระบบแสงเงาเสมือนจริง และระบบ AI นำทาง",
-    role: "3D Environment & Gameplay Developer",
-    year: "2024",
-    type: "โปรเจกต์วิชาการคอมพิวเตอร์กราฟิกส์ (Computer Graphics Academic Project)",
-    tech: ["Unreal Engine 5", "Blender", "C++", "3D Modeling", "AI Behavior Tree"],
-    previewImage: "",
-    accentColor: "#1E293B",
-    badge: "ผลงานระดับ A (Grade A Project)",
-    statusType: "grade-a",
-    statusText: "สร้างขึ้นจริง ส่งงานจริง (ผ่านและได้เกรด A)",
-    overview:
-      "โปรเจกต์ 3 มิติเชิงสร้างสรรค์ที่จำลองสภาพแวดล้อมอาคารของมหาวิทยาลัยหอการค้าไทยขึ้นใหม่ภายใน Unreal Engine 5 ศึกษาและประยุกต์ใช้เทคโนโลยี Spatial Audio, ระบบแสงแบบเรียลไทม์ Lumen, การชนของวัตถุ (Collision) และ AI ศัตรูแบบ State Machine พัฒนาขึ้นจริงและส่งงานจริงในรายวิชา ได้รับคะแนนระดับสูงสุด (เกรด A)",
-    problem:
-      "การพัฒนาสภาพแวดล้อม 3 มิติแบบโต้ตอบได้แบบเรียลไทม์จำเป็นต้องสร้างสมดุลระหว่างความสวยงามของโมเดล ความสมจริงของแสงเงา และความลื่นไหลของอัตราเฟรมเรต (FPS)",
-    businessRequirements: [
-      "ขึ้นโมเดล 3 มิติอาคารและสิ่งแวดล้อมของมหาวิทยาลัยอย่างถูกต้องตามสัดส่วน",
-      "ระบบแสงเงาไดนามิกเสมือนจริงด้วยเทคโนโลยี Lumen Real-Time Global Illumination",
-      "ระบบ AI Behavior Tree ควบคุมการลาดตระเวน การตรวจจับผู้เล่น และการเดินตามเส้นทาง",
-      "การปรับแต่งค่า Polygon Budget และ Texture Streaming เพื่อรักษาเฟรมเรตให้อยู่ที่ 60+ FPS อย่างเสถียร",
-    ],
-    myResponsibility: [
-      "ขึ้นโมเดล 3D สภาพแวดล้อมและวัตถุประกอบฉากใน Blender พร้อมทำ UV Unwrapping",
-      "นำเข้าโมเดล จัดทำ Texture และตั้งค่า Material Shaders ภายใน Unreal Engine 5",
-      "พัฒนาระบบตรรกะของเกม การโต้ตอบของผู้เล่น และระบบ AI Navigation Mesh Pathfinding",
-      "ปรับแต่งแสงเงาแบบเรียลไทม์, Post-Processing Effects และระบบเสียงรอบทิศทาง 3 มิติ",
-    ],
-    workflow: [
-      { step: "01", name: "ขึ้นโมเดล 3D (Asset Modeling)", desc: "สร้างโมเดลโครงสร้างอาคารและสิ่งของประกอบฉากใน Blender พร้อมกาง UV" },
-      { step: "02", name: "ประกอบฉากใน Engine (Integration)", desc: "จัดวางฉากใน UE5 ใส่ Material PBR และกำหนดขอบเขต Collision ของวัตถุ" },
-      { step: "03", name: "เขียนตรรกะและ AI (AI & Logic Scripting)", desc: "เขียน Behavior Tree, ระบบการมองเห็น และ State Machine สำหรับการเคลื่อนไหวของศัตรู" },
-      { step: "04", name: "ปรับแต่งประสิทธิภาพ (Optimization)", desc: "ตรวจสอบ Draw Calls, การคำนวณแสง และสร้าง Level of Detail (LOD) เพื่อให้เกมลื่นไหล" },
-    ],
-    solution:
-      "โปรเจกต์สาธิต 3 มิติที่สมบูรณ์แบบ แสดงให้เห็นถึงความเชี่ยวชาญด้าน Computer Graphics, Real-Time Shaders และกลไกของ Game Engine",
-    keyFeatures: [
-      { title: "ระบบแสง Lumen ใน UE5", desc: "การจำลองแสงสะท้อนและเงาตกกระทบแบบเรียลไทม์ (Global Illumination) ให้ความสมจริงสูง" },
-      { title: "ระบบ AI Behavior Tree", desc: "ศัตรูมีระบบตัดสินใจ การลาดตระเวนอัตโนมัติ และการตรวจจับผู้เล่นผ่านระยะสายตาและการได้ยิน" },
-      { title: "ระบบเสียงรอบทิศทาง (Spatial Audio)", desc: "การจำลองมิติเสียง 3D ตามระยะห่างและตำแหน่งมุมกล้องของผู้เล่น" },
-    ],
-    technicalImplementation: {
-      frontend: "Unreal Engine 5 Viewport, Blueprint Scripting และ C++ Gameplay Logic",
-      backend: "State Machines, NavMesh Bounds และ Collision Matrices",
-      database: "Serialized Save States และ Asset Registry Management",
-      integration: "Blender FBX Pipeline และ Texture Maps",
-    },
-    challenges:
-      "การแก้ปัญหาเฟรมเรตตกจากความหนาแน่นของวัตถุและเงาแบบไดนามิก แก้ไขโดยการทำ Level of Detail (LOD) และระบบ Occlusion Culling เพื่อซ่อนวัตถุที่มองไม่เห็น",
-    result:
-      "สร้างขึ้นจริงและส่งงานจริงในรายวิชาคอมพิวเตอร์กราฟิกส์ ผ่านการประเมินและได้รับคะแนนระดับสูงสุด (เกรด A)",
-    whatILearned:
-      "เข้าใจคณิตศาสตร์เชิงพื้นที่ 3 มิติ, การวิเคราะห์ประสิทธิภาพการเรนเดอร์, กระบวนการ Asset Pipeline และสถาปัตยกรรม State Machine",
   },
 ];
 
+/**
+ * Professional Work Experience aligned directly with Resume (Compact Timeline)
+ */
+export const EXPERIENCE_DATA = [
+  {
+    id: "qonnect",
+    role: "Software Developer",
+    company: "Qonnect (SCG Group)",
+    period: "Jan 2026 – Present",
+    employmentDetail: "Internship (Jan–Apr 2026) → Contract Extension (May–Dec 2026)",
+    project: "Enterprise CRM & Sales Automation Platform",
+    projectType: "Enterprise CRM",
+    summary:
+      "พัฒนา Full-Stack CRM, Sales Dashboard และระบบอัตโนมัติเพื่อรองรับกระบวนการทำงานจริงขององค์กร",
+  },
+  {
+    id: "mg-solution-gov",
+    role: "UX/UI Designer & Full-Stack Developer",
+    company: "MG Solution",
+    period: "May 2024 – Sep 2025",
+    project: "Disabled Persons Employment Report Submission System",
+    projectType: "Government Project",
+    summary:
+      "ร่วมออกแบบและพัฒนาระบบรายงานการจ้างงานคนพิการ ด้วย Vue.js และ PHP (Lumen)",
+  },
+  {
+    id: "mg-solution-pawn",
+    role: "UX/UI Designer & Frontend Developer",
+    company: "MG Solution",
+    period: "Apr 2024 – Dec 2024",
+    project: "Gold Pawn System",
+    projectType: "Private Sector",
+    summary:
+      "ออกแบบและพัฒนาหน้าจอระบบ Gold Pawn ด้วย Vue.js และเชื่อมต่อ REST APIs",
+  },
+];
+
+/**
+ * Categorized Skills according to Resume & Guidelines (5 Clean Categories)
+ */
 export const SKILLS_DATA = {
   categories: [
     {
       id: "frontend",
-      title: "Frontend Engineering",
-      icon: "bi-layout-text-window-reverse",
+      title: "Frontend Development",
+      shortDesc: "Reactive frameworks, component architecture, and responsive design systems",
       skills: [
-        { name: "Nuxt 3 / Vue.js", desc: "Composition API, SSR, Pinia state management, routing, enterprise portals" },
-        { name: "React", desc: "Component architecture, React hooks, SPA state management" },
-        { name: "TypeScript / JavaScript", desc: "ES6+, type safety, async patterns, DOM manipulation" },
-        { name: "HTML5 / CSS3 / Tailwind / Bootstrap", desc: "Semantic markup, modern layout, responsive UI" },
+        { name: "Nuxt 3", icon: "assets/nuxt-icon.svg" },
+        { name: "Vue 3", icon: "assets/vue-icon.png" },
+        { name: "React", icon: "assets/react-icon.png" },
+        { name: "TypeScript", icon: "assets/typescript-icon.svg" },
+        { name: "JavaScript", icon: "assets/javascript-icon.webp" },
+        { name: "Tailwind CSS", icon: "assets/tailwind-icon.svg" },
+        { name: "Bootstrap", icon: "assets/bootstrap-icon.svg" },
+        { name: "HTML5", icon: "assets/html-icon.webp" },
+        { name: "CSS3", icon: "assets/css-icon.webp" },
       ],
     },
     {
       id: "backend",
-      title: "Backend & Systems",
-      icon: "bi-server",
+      title: "Backend Development",
+      shortDesc: "Scalable server architectures, RESTful APIs, and business workflows",
       skills: [
-        { name: "Node.js / Express", desc: "RESTful services, middleware, JWT authentication" },
-        { name: "PHP / Lumen (Laravel)", desc: "Enterprise APIs, form validation, MVC architecture" },
-        { name: "Java / Spring Boot", desc: "Enterprise architecture, Spring Data, security layers" },
+        { name: "Node.js", icon: "assets/node-icon.png" },
+        { name: "Express.js", icon: "assets/express-icon.svg" },
+        { name: "PHP", icon: "assets/php-icon.png" },
+        { name: "Lumen", icon: "assets/laravel-icon.svg" },
+        { name: "Spring Boot", icon: "assets/springboot-icon.png" },
       ],
     },
     {
       id: "database",
-      title: "Databases & Storage",
-      icon: "bi-database-check",
+      title: "Databases",
+      shortDesc: "Relational schema design, NoSQL document stores, and vector embeddings",
       skills: [
-        { name: "MySQL / MariaDB", desc: "Relational schema design, complex joins, index tuning" },
-        { name: "Supabase / PostgreSQL", desc: "Realtime database, row-level security, auth & cloud storage" },
-        { name: "Milvus (Vector DB)", desc: "Vector indexing, similarity search, AI embeddings & RAG" },
-        { name: "SQL Server", desc: "Enterprise queries, stored procedures, transactions" },
+        { name: "MySQL", icon: "assets/sql-logo.svg" },
+        { name: "Supabase", icon: "assets/supabase-icon.svg" },
+        { name: "MongoDB", icon: "assets/mongodb-icon.png" },
+        { name: "SQL Server", icon: "assets/sql-icon.png" },
+        { name: "Milvus", icon: "assets/milvus-icon.svg" },
       ],
     },
     {
-      id: "tools",
-      title: "Tools, DevOps & Deployment",
-      icon: "bi-tools",
+      id: "ai-integration",
+      title: "AI & Integrations",
+      shortDesc: "LLM integration, vector retrieval (RAG), and enterprise communication channels",
       skills: [
-        { name: "Linux", desc: "CLI, shell commands, server management, permissions & system services" },
-        { name: "Docker", desc: "Containerized environments, multi-container compose, volume management" },
-        { name: "Nginx", desc: "Reverse proxy, static serving, SSL/TLS, port forwarding, load balancing" },
-        { name: "PM2", desc: "Production process management, clustering, zero-downtime reloads & logs" },
-        { name: "Git & GitHub", desc: "Branching strategies, PR workflows, code reviews" },
-        { name: "GitLab CI/CD", desc: "Automated pipelines, multi-stage testing & production deployment" },
-        { name: "Postman", desc: "API testing, environment variables, endpoint mockups" },
-        { name: "Figma", desc: "Wireframing, UI design systems, interactive prototypes" },
+        { name: "Hermes 3", icon: "assets/milvus-icon.svg", fallbackBiIcon: "bi-cpu" },
+        { name: "RAG", icon: "assets/milvus-icon.svg", fallbackBiIcon: "bi-diagram-3-fill" },
+        { name: "OpenRouter API", fallbackBiIcon: "bi-robot" },
+        { name: "LINE OA", fallbackBiIcon: "bi-chat-dots-fill" },
+        { name: "Azure AD", icon: "assets/azure-icon.svg" },
+      ],
+    },
+    {
+      id: "devops-tools",
+      title: "DevOps & Tools",
+      shortDesc: "Containerization, automated deployment pipelines, and design handoff",
+      skills: [
+        { name: "Docker", icon: "assets/docker-icon.png" },
+        { name: "GitLab CI/CD", icon: "assets/gitlab-icon.svg" },
+        { name: "Git", icon: "assets/git-icon.png" },
+        { name: "Linux", icon: "assets/linux-icon.svg" },
+        { name: "Nginx", icon: "assets/nginx-icon.svg" },
+        { name: "PM2", icon: "assets/pm2-icon.svg" },
+        { name: "Postman", icon: "assets/postman-icon.svg" },
+        { name: "Figma", icon: "assets/figma-icon.svg" },
       ],
     },
   ],
   prominentTech: [
-    { name: "Vue.js", icon: "assets/vue-icon.png", category: "Frontend", color: "#42B883" },
     { name: "Nuxt 3", icon: "assets/nuxt-icon.svg", category: "Frontend", color: "#00DC82" },
+    { name: "Vue 3", icon: "assets/vue-icon.png", category: "Frontend", color: "#42B883" },
     { name: "React", icon: "assets/react-icon.png", category: "Frontend", color: "#61DAFB" },
-    { name: "TypeScript", icon: "assets/typescript-icon.svg", category: "Language", color: "#3178C6" },
-    { name: "JavaScript", icon: "assets/javascript-icon.webp", category: "Language", color: "#F7DF1E" },
-    { name: "HTML5", icon: "assets/html-icon.webp", category: "Frontend", color: "#E34F26" },
-    { name: "CSS3", icon: "assets/css-icon.webp", category: "Styling", color: "#1572B6" },
-    { name: "Tailwind CSS", icon: "assets/tailwind-icon.svg", category: "Styling", color: "#38BDF8" },
-    { name: "Bootstrap", icon: "assets/bootstrap-icon.svg", category: "Styling", color: "#7952B3" },
+    { name: "TypeScript", icon: "assets/typescript-icon.svg", category: "Frontend", color: "#3178C6" },
+    { name: "JavaScript", icon: "assets/javascript-icon.webp", category: "Frontend", color: "#F7DF1E" },
+    { name: "Tailwind CSS", icon: "assets/tailwind-icon.svg", category: "Frontend", color: "#38BDF8" },
+    { name: "Bootstrap", icon: "assets/bootstrap-icon.svg", category: "Frontend", color: "#7952B3" },
     { name: "Node.js", icon: "assets/node-icon.png", category: "Backend", color: "#339933" },
     { name: "Express.js", icon: "assets/express-icon.svg", category: "Backend", color: "#18181B" },
-    { name: "Spring Boot", icon: "assets/springboot-icon.png", category: "Backend", color: "#6DB33F" },
     { name: "PHP", icon: "assets/php-icon.png", category: "Backend", color: "#777BB4" },
     { name: "Lumen", icon: "assets/laravel-icon.svg", category: "Backend", color: "#FF2D20" },
+    { name: "Spring Boot", icon: "assets/springboot-icon.png", category: "Backend", color: "#6DB33F" },
     { name: "MySQL", icon: "assets/sql-logo.svg", category: "Database", color: "#4479A1" },
     { name: "Supabase", icon: "assets/supabase-icon.svg", category: "Database", color: "#3ECF8E" },
-    { name: "Milvus (RAG)", icon: "assets/milvus-icon.svg", category: "AI / Vector DB", color: "#00A1EA" },
+    { name: "MongoDB", icon: "assets/mongodb-icon.png", category: "Database", color: "#47A248" },
+    { name: "SQL Server", icon: "assets/sql-icon.png", category: "Database", color: "#CC292B" },
+    { name: "Milvus", icon: "assets/milvus-icon.svg", category: "Database", color: "#00A1EA" },
+    { name: "Docker", icon: "assets/docker-icon.png", category: "DevOps", color: "#2496ED" },
+    { name: "GitLab CI/CD", icon: "assets/gitlab-icon.svg", category: "DevOps", color: "#FC6D26" },
+    { name: "Git", icon: "assets/git-icon.png", category: "DevOps", color: "#F05032" },
     { name: "Linux", icon: "assets/linux-icon.svg", category: "DevOps", color: "#FCC624" },
     { name: "Nginx", icon: "assets/nginx-icon.svg", category: "DevOps", color: "#009639" },
     { name: "PM2", icon: "assets/pm2-icon.svg", category: "DevOps", color: "#2B037A" },
-    { name: "Docker", icon: "assets/docker-icon.png", category: "DevOps", color: "#2496ED" },
-    { name: "Git", icon: "assets/git-icon.png", category: "Version Control", color: "#F05032" },
-    { name: "GitLab CI/CD", icon: "assets/gitlab-icon.svg", category: "DevOps", color: "#FC6D26" },
-    { name: "Postman", icon: "assets/postman-icon.svg", category: "API Testing", color: "#FF6C37" },
-    { name: "Figma", icon: "assets/figma-icon.svg", category: "UI/UX Design", color: "#F24E1E" },
-  ],
-  softSkills: [
-    { name: "Problem Solving", icon: "bi-lightbulb", desc: "วิเคราะห์และแปลงโจทย์ทางธุรกิจที่ซับซ้อนให้เป็นโซลูชันเชิงเทคนิคที่ชัดเจนและใช้งานได้จริง" },
-    { name: "Stakeholder Collaboration", icon: "bi-people", desc: "สื่อสารและทำงานร่วมกับลูกค้า, Project Lead และทีม Developer ได้อย่างราบรื่นเข้าใจตรงกัน" },
-    { name: "Requirement Analysis", icon: "bi-diagram-3", desc: "แปลงกระบวนการทำงานจริงให้เป็นข้อกำหนดซอฟต์แวร์และ Data Flow ที่แม่นยำ" },
-    { name: "Adaptability & Speed", icon: "bi-arrow-repeat", desc: "เรียนรู้และปรับตัวเข้ากับเฟรมเวิร์กใหม่ เทคโนโลยีใหม่ และบริบทธุรกิจที่หลากหลายได้อย่างรวดเร็ว" },
-    { name: "Clean Code & Quality", icon: "bi-shield-check", desc: "เขียนโค้ดที่มีโครงสร้างดี อ่านง่าย ดูแลรักษาง่าย และคำนึงถึงคุณภาพของระบบในระยะยาว" },
-    { name: "UI/UX Empathy", icon: "bi-heart", desc: "ออกแบบหน้าจอที่เข้าใจผู้ใช้งานจริง เน้นความสะดวก ลดภาระงานและลดข้อผิดพลาดของพนักงาน" },
+    { name: "Postman", icon: "assets/postman-icon.svg", category: "DevOps", color: "#FF6C37" },
+    { name: "Figma", icon: "assets/figma-icon.svg", category: "DevOps", color: "#F24E1E" },
   ],
 };
 
 export const DEVELOPMENT_PROCESS = [
   {
     step: "01",
-    phase: "UNDERSTAND",
-    title: "ทำความเข้าใจปัญหาและบริบททางธุรกิจ",
-    desc: "รับฟังความต้องการจากผู้มีส่วนได้ส่วนเสีย วิเคราะห์ Pain Points ของผู้ใช้งานจริง และทำความเข้าใจปัญหาเชิงลึกก่อนเริ่มเขียนโค้ด",
+    phase: "REQUIREMENT",
+    title: "วิเคราะห์ความต้องการทางธุรกิจ",
+    desc: "รับฟังโจทย์จากผู้มีส่วนได้ส่วนเสีย วิเคราะห์กระบวนการทำงานจริง (Business Workflow) และวางขอบเขตระบบอย่างชัดเจน",
     icon: "bi-search",
-    deliverables: ["User Stories", "Stakeholder Goals", "Pain Point Mapping"],
   },
   {
     step: "02",
-    phase: "ANALYZE",
-    title: "วิเคราะห์ความต้องการและวางสถาปัตยกรรม",
-    desc: "แปลงความต้องการทางธุรกิจเป็นข้อกำหนดทางเทคนิค (Tech Specs), ออกแบบ Data Models, Entity Relationships และโครงสร้าง API Contracts",
-    icon: "bi-clipboard-data",
-    deliverables: ["ER Diagrams", "API Specifications", "Security Scopes"],
+    phase: "UX / UI",
+    title: "ออกแบบ Workflow & Prototype",
+    desc: "ออกแบบ User Flow, Wireframes และจัดทำ Interactive High-Fidelity Prototype บน Figma เพื่อความสะดวกในการใช้งานและลดข้อผิดพลาด",
+    icon: "bi-bezier2",
   },
   {
     step: "03",
-    phase: "DESIGN",
-    title: "ออกแบบ Workflow และ UX/UI Prototype",
-    desc: "ออกแบบ User Journey, Wireframes และจัดทำ Interactive High-Fidelity Prototype บน Figma เพื่อความสะดวกในการใช้งานและลดข้อผิดพลาด",
-    icon: "bi-bezier2",
-    deliverables: ["Figma Mockups", "Interactive Prototypes", "Design System"],
+    phase: "ARCHITECTURE",
+    title: "วางโครงสร้างระบบและฐานข้อมูล",
+    desc: "ออกแบบ Relational Database Schema, ER Diagrams, API Specifications และ Security Scopes เพื่อความเสถียรและปลอดภัย",
+    icon: "bi-clipboard-data",
   },
   {
     step: "04",
     phase: "DEVELOP",
-    title: "พัฒนา Frontend ที่ลื่นไหลและ Backend ที่มั่นคง",
-    desc: "เขียนโค้ดแบบ Modular และ Clean Code สร้าง Responsive UI ที่ตอบสนองรวดเร็ว ควบคู่กับ RESTful API, Database Transactions และระบบความปลอดภัย",
+    title: "พัฒนา Full-Stack Application",
+    desc: "เขียนโค้ดแบบ Clean & Modular ทั้งส่วน Frontend ที่ตอบสนองรวดเร็ว และ Backend RESTful API ที่รองรับการทำงานหนักได้อย่างมั่นคง",
     icon: "bi-code-slash",
-    deliverables: ["Reusable Components", "RESTful Endpoints", "Database Schemas"],
   },
   {
     step: "05",
-    phase: "TEST",
-    title: "ทดสอบความถูกต้องและประสิทธิภาพ (QA)",
-    desc: "ทดสอบ Edge Cases อย่างเข้มงวด, ตรวจสอบความถูกต้องของ Input, ทดสอบ Cross-Browser, ตรวจสอบสิทธิ์การเข้าถึง (Authorization) และความปลอดภัย",
-    icon: "bi-shield-check",
-    deliverables: ["Input Validation", "Cross-Browser Testing", "Security Verification"],
+    phase: "INTEGRATE",
+    title: "เชื่อมต่อ AI, RAG & Third-Party APIs",
+    desc: "ผสานระบบ Vector Search (Milvus), โมเดลภาษา LLM (Hermes 3 / Gemini), LINE OA Webhooks และ Enterprise Authentication",
+    icon: "bi-stars",
   },
   {
     step: "06",
     phase: "DELIVER",
-    title: "ส่งมอบระบบ ติดตั้ง และพัฒนาต่อยอด",
-    desc: "ส่งมอบซอฟต์แวร์พร้อมใช้งานระดับ Production, จัดทำ Technical Documentation, ตรวจสอบระบบจริง (Monitoring) และนำฟีดแบ็กมาปรับปรุงพัฒนาอย่างต่อเนื่อง",
+    title: "ทดสอบและ Deploy ด้วย CI/CD",
+    desc: "สร้าง Docker Container, กำหนด Automated Pipeline บน GitLab CI/CD และติดตั้งขึ้นสู่ Production อย่างราบรื่น",
     icon: "bi-rocket-takeoff",
-    deliverables: ["Production Build", "Technical Docs", "Continuous Enhancement"],
   },
 ];
 
-export const EXPERIENCE_DATA = [
-  {
-    year: "2026",
-    period: "Internship & Production Delivery",
-    role: "Software Developer Intern",
-    roleTh: "Software Developer Intern (Full-Stack)",
-    company: "Qonnect",
-    type: "Professional Experience",
-    badge: "B2B CRM & Platform Engineering",
-    summary:
-      "Developed and enhanced a comprehensive B2B CRM and Sales Opportunity platform supporting real internal business workflows and sales pipeline tracking.",
-    summaryTh:
-      "พัฒนาและต่อยอดแพลตฟอร์ม B2B CRM และ Sales Opportunity Pipeline ระดับองค์กร รองรับกระบวนการทำงานจริงของทีมขายและผู้บริหาร",
-    responsibilities: [
-      "Developed a full-stack B2B CRM and Sales Opportunity platform using Nuxt 3, Vue 3, TailwindCSS, Express.js, MySQL, and Sequelize ORM.",
-      "Implemented enterprise authentication using Azure AD / MSAL with Role-Based Access Control across frontend routes and backend APIs.",
-      "Designed and integrated AI-assisted workflows using LLM and Retrieval-Augmented Generation (RAG), including Milvus vector search and knowledge ingestion.",
-      "Developed LINE OA integrations including webhook handling, Flex Messages, duplicate-event protection, conversational workflows, and human handoff.",
-      "Built CI/CD workflows using GitLab CI/CD and Docker Compose for testing and deployment.",
-    ],
-    projectsInvolved: ["Qonnect CRM & Sales Opportunity Platform"],
-    technologies: ["Nuxt 3", "Vue 3", "Express.js", "MySQL", "Sequelize", "Milvus (RAG)", "Docker", "GitLab CI/CD", "LINE OA"],
-  },
-  {
-    year: "2024 - 2025",
-    period: "Internship & Engagement",
-    role: "Full Stack Developer Intern",
-    roleTh: "Full Stack Developer Intern",
-    company: "Software House Company",
-    type: "Professional Experience",
-    badge: "Real-World Software House Experience",
-    summary:
-      "Contributed directly under senior project leads to deliver mission-critical software systems for government agencies and private sector enterprises.",
-    summaryTh:
-      "ร่วมพัฒนาระบบสารสนเทศระดับองค์กรและภาครัฐตามโจทย์จริง ภายใต้การดูแลของ Senior Developer ทั้งระบบรายงานตามกฎหมายและแพลตฟอร์มการเงิน",
-    responsibilities: [
-      "Participated in stakeholder discovery sessions to translate government/business requirements into technical user stories.",
-      "Designed full UX/UI prototypes in Figma for complex multi-step reporting and financial pawn systems.",
-      "Developed responsive frontend modules in Vue.js / Nuxt.js (authentication, state management, document uploads, live calculations).",
-      "Built backend RESTful API endpoints using Lumen (PHP/Laravel) with secure MySQL database integrations.",
-      "Implemented customer identity lookup and KYC photo verification with real-time feedback.",
-      "Collaborated with project managers and QA to ensure adherence to government security guidelines and PDPA compliance.",
-    ],
-    projectsInvolved: [
-      "Disabled Persons Employment Report System (Government)",
-      "Gold Pawn & Contract Management Platform (Private FinTech)",
-      "E-Payment & Merchant Onboarding Portal",
-    ],
-    technologies: ["Vue.js", "Nuxt.js", "Lumen (Laravel)", "MySQL", "Figma", "REST APIs", "Git"],
-  },
-  {
-    year: "2025 - 2026",
-    period: "Final Year Capstone",
-    role: "Full-Stack Project Developer",
-    roleTh: "Full-Stack Project Developer (Capstone)",
-    company: "University of the Thai Chamber of Commerce (UTCC)",
-    type: "Institution Project",
-    badge: "Final Capstone Project",
-    summary:
-      "Architected and engineered Unifind — the full-stack UTCC Lost & Found and Smart AI Matching platform with Staff-Only Portal and LINE OA integration for campus-wide operations.",
-    summaryTh:
-      "ออกแบบและพัฒนาระบบบริหารจัดการของหายและทรัพย์สินตกหล่นแบบครบวงจร (Unifind) สำหรับมหาวิทยาลัยหอการค้าไทย ผสาน Staff-Only Portal, ผู้ช่วย AI อัจฉริยะ (Google Gemini) และแจ้งเตือนผ่าน LINE Official Account",
-    responsibilities: [
-      "Architected full-stack web application using Nuxt 3, Vue 3 (Composition API), Pinia, and Tailwind CSS for the Staff-Only Portal.",
-      "Engineered backend RESTful APIs with Node.js & Express.js, featuring JWT authentication, OTP email verification, and Role-Based Access Control (RBAC).",
-      "Designed and integrated AI Smart Matching Service utilizing Google Gemini AI SDK with automated multi-model fallback for high accuracy.",
-      "Implemented LINE Official Account Webhook and interactive Flex Messages for student notifications, instant search, and claim workflows.",
-      "Modeled relational database schemas on Supabase (PostgreSQL) with 13+ relational tables, locker storage tracking, and claim audit logs.",
-      "Configured containerized environment with Docker Compose for seamless testing and production deployment.",
-    ],
-    projectsInvolved: ["UTCC Lost & Found Platform (Unifind)"],
-    technologies: ["Nuxt 3", "Vue 3", "Node.js", "Express.js", "Supabase", "Gemini AI", "LINE OA API", "Tailwind CSS", "Docker"],
-  },
-  {
-    year: "2022 - 2026",
-    period: "Undergraduate Studies",
-    role: "Computer Science Student (Bachelor's Degree)",
-    roleTh: "นิสิตปริญญาตรี สาขาวิทยาการคอมพิวเตอร์",
-    company: "University of the Thai Chamber of Commerce (UTCC)",
-    type: "Academic Foundation",
-    badge: "GPAX 3.52 (High Distinction)",
-    summary:
-      "Graduating senior in Computer Science with a strong academic record (GPAX 3.52). Focused on Software Engineering, Database Systems, Web Architecture, Algorithms, and Human-Computer Interaction.",
-    summaryTh:
-      "นิสิตชั้นปีสุดท้าย สาขาวิทยาการคอมพิวเตอร์ มหาวิทยาลัยหอการค้าไทย (GPAX 3.52) มุ่งเน้นด้านวิศวกรรมซอฟต์แวร์, ระบบฐานข้อมูล และสถาปัตยกรรมเว็บ",
-    responsibilities: [
-      "Maintained top-tier academic performance (GPAX 3.52 / 4.00).",
-      "Deep-dived into Object-Oriented Programming, Data Structures, System Analysis, and Database Management.",
-      "Proactively initiated software house internships to bridge academic theory with production software standards.",
-    ],
-    projectsInvolved: [
-      "Dormitory Management & Mock BI Platform",
-      "UTCC Phobia 3D Computer Graphics Game",
-    ],
-    technologies: ["JavaScript", "Java", "C#", "PHP", "MySQL", "Data Structures", "OOP"],
-  },
-];
-
+/**
+ * RESUME_DATA for the Interactive Resume View & Single Source of Truth
+ */
 export const RESUME_DATA = {
   header: {
     name: "PHUTANES TRISIRI",
-    role: "FULL-STACK SOFTWARE DEVELOPER",
+    role: "SOFTWARE DEVELOPER",
     summary:
-      "Final-year university student and Full-Stack Developer with hands-on experience developing real-world B2B CRM and internal business platforms, working across frontend, backend, databases, enterprise authentication, AI integration, and deployment.",
+      "Software Developer with hands-on experience building web applications, CRM systems, and AI integrations. I enjoy creating practical solutions that simplify workflows, reduce repetitive tasks, and make everyday work easier.",
     contacts: [
+      { label: "Phone", value: "094-418-6852", href: "tel:0944186852", icon: "bi-telephone-fill" },
       { label: "Email", value: "phutanes.tri@gmail.com", href: "mailto:phutanes.tri@gmail.com", icon: "bi-envelope-at-fill" },
       { label: "GitHub", value: "github.com/Phxtanes", href: "https://github.com/Phxtanes", icon: "bi-github" },
-      { label: "LinkedIn", value: "linkedin.com/in/phutanes-trisiri", href: "https://linkedin.com/in/phutanes-trisiri", icon: "bi-linkedin" },
-      { label: "Location", value: "Bangkok, Thailand", href: "#", icon: "bi-geo-alt-fill" },
+      { label: "LinkedIn", value: "linkedin.com/in/phutanes-trisiri", href: "https://www.linkedin.com/in/phutanes-trisiri-92a552388/", icon: "bi-linkedin" },
+      { label: "Website", value: "phxtanes.github.io/Phutanes_Portfolio/", href: "https://phxtanes.github.io/Phutanes_Portfolio/", icon: "bi-globe" },
     ],
   },
-  experience: {
-    sectionNum: "01",
-    title: "EXPERIENCE",
-    role: "SOFTWARE DEVELOPER",
-    company: "Qonnect",
-    year: "2026",
-    description:
-      "Developed and enhanced a B2B CRM and Sales Opportunity platform supporting real internal business workflows.",
-    bullets: [
-      "Developed a full-stack B2B CRM and Sales Opportunity platform using Nuxt 3, Vue 3, TailwindCSS, Express.js, MySQL, and Sequelize ORM.",
-      "Implemented enterprise authentication using Azure AD / MSAL with Role-Based Access Control across frontend routes and backend APIs.",
-      "Designed and integrated AI-assisted workflows using LLM and Retrieval-Augmented Generation (RAG), including Milvus vector search and knowledge ingestion.",
-      "Developed LINE OA integrations including webhook handling, Flex Messages, duplicate-event protection, conversational workflows, and human handoff.",
-      "Built CI/CD workflows using GitLab CI/CD and Docker Compose for testing and deployment.",
-    ],
-  },
-  selectedWork: {
-    sectionNum: "02",
-    title: "SELECTED WORK",
-    projectId: "qonnect-crm",
-    name: "QONNECT CRM",
-    subName: "B2B CRM & Sales Opportunity Management Platform",
-    image: "",
-    roles: ["Full-Stack Development", "Requirement Analysis", "UX/UI Design", "Database Modeling", "API Integration", "Deployment"],
-    modulesWorkedOn: [
-      "ระบบ CRM",
-      "Sales Pipeline",
-      "แดชบอร์ดสรุปยอด",
-      "Revenue Tracking",
-      "Azure AD Auth",
-      "Role Management",
-      "AI & RAG Assistant",
-      "LINE OA Integration",
-      "Automation Jobs",
-      "Reporting & KPI",
-    ],
-  },
-  engineeringCapabilities: {
-    sectionNum: "03",
-    title: "ENGINEERING CAPABILITIES",
-    groups: [
-      {
-        num: "01",
-        name: "FRONTEND",
-        icon: "bi-layout-text-window-reverse",
-        items: ["Nuxt 3", "Vue 3", "Composition API", "Pinia", "TailwindCSS", "Chart.js"],
-      },
-      {
-        num: "02",
-        name: "BACKEND",
-        icon: "bi-hdd-network",
-        items: ["Node.js", "Express.js", "RESTful API", "Background Jobs", "node-cron", "Nodemailer"],
-      },
-      {
-        num: "03",
-        name: "DATABASE",
-        icon: "bi-database",
-        items: ["MySQL", "Sequelize ORM", "Data Modeling", "Database Relationships", "Migrations"],
-      },
-      {
-        num: "04",
-        name: "AI & RAG",
-        icon: "bi-stars",
-        items: [
-          "LLM Integration",
-          "Prompt Engineering",
-          "RAG",
-          "Milvus Vector Database",
-          "Vector Embeddings",
-          "Knowledge Ingestion",
-          "AI Guardrails",
-          "Human Handoff",
-        ],
-      },
-      {
-        num: "05",
-        name: "ENTERPRISE",
-        icon: "bi-shield-lock",
-        items: ["Azure AD", "MSAL", "SSO", "RBAC", "Route Guards", "Authorization Middleware"],
-      },
-      {
-        num: "06",
-        name: "DEVOPS & SERVERS",
-        icon: "bi-terminal",
-        items: ["Linux", "Nginx", "PM2", "Docker", "Docker Compose", "GitLab CI/CD", "Automated Deployment", "Testing"],
-      },
-      {
-        num: "07",
-        name: "INTEGRATION",
-        icon: "bi-chat-left-dots",
-        items: ["LINE Messaging API", "LINE OA Webhook", "Flex Messages", "Quick Replies", "External APIs"],
-      },
-    ],
-  },
-  howIWork: {
-    label: "HOW I WORK",
-    heading: "BEYOND THE CODE.",
-    steps: [
-      { name: "BUSINESS PROBLEM", desc: "ค้นหาโจทย์ ความท้าทาย และจุดติดขัด (Bottlenecks) ในการทำงานของผู้มีส่วนได้ส่วนเสีย" },
-      { name: "REQUIREMENT ANALYSIS", desc: "แปลงความต้องการทางธุรกิจให้เป็นข้อกำหนดเชิงเทคนิคและสเปกระบบที่ชัดเจน" },
-      { name: "USER FLOW", desc: "วางเส้นทางการใช้งานของผู้ใช้และพนักงาน เพื่อลดความซ้ำซ้อนและป้องกันความสับสน" },
-      { name: "UX / UI", desc: "ออกแบบหน้าจอที่ใช้งานได้จริงบน Figma ให้สอดคล้องกับขั้นตอนการทำงานของธุรกิจ" },
-      { name: "SYSTEM DESIGN", desc: "ออกแบบโครงสร้างฐานข้อมูลเชิงสัมพันธ์, ข้อกำหนด API และการกำหนดสิทธิ์ความปลอดภัย" },
-      { name: "DEVELOPMENT", desc: "พัฒนา Frontend Component ที่แยกส่วนได้ และ Backend API ที่เสถียรและปลอดภัย" },
-      { name: "TESTING", desc: "ตรวจสอบ Edge Cases, ความถูกต้องของข้อมูล, การกำหนดสิทธิ์ และประสิทธิภาพของระบบ" },
-      { name: "DEPLOYMENT", desc: "ทำระบบติดตั้งแบบ Containerization และติดตามความเสถียรของระบบบน Production" },
-    ],
-  },
-  businessKnowledge: {
-    sectionNum: "04",
-    title: "BUSINESS & PRODUCT",
-    items: [
-      {
-        title: "CRM & SALES PIPELINE",
-        desc: "เข้าใจกระบวนการขายแบบ B2B ในแต่ละขั้นตอนอย่างลึกซึ้ง:",
-        flow: ["Lead", "Sales Opportunity", "Quotation", "Purchase Order", "Revenue"],
-      },
-      {
-        title: "REQUIREMENT ANALYSIS",
-        desc: "แปลงความต้องการและปัญหาทางธุรกิจที่ซับซ้อนของผู้มีส่วนได้ส่วนเสีย ให้เป็นข้อกำหนดของระบบที่ชัดเจนและพัฒนาได้จริง",
-      },
-      {
-        title: "REQUIREMENT TRACEABILITY",
-        desc: "เชื่อมโยงความต้องการทางธุรกิจเข้ากับ User Flow, หน้าจอ, API, ตารางฐานข้อมูล และเงื่อนไขการตรวจสอบข้อมูลอย่างเป็นระบบ",
-      },
-      {
-        title: "UX/UI & WORKFLOW DESIGN",
-        desc: "ออกแบบหน้าจอที่ใช้งานง่ายและลดความผิดพลาด โดยยึดกระบวนการทำงานจริงและประสบการณ์ผู้ใช้เป็นศูนย์กลาง",
-      },
-    ],
-  },
-  architecturePipeline: [
-    { name: "FRONTEND", tech: "Nuxt 3 / Vue 3 / React", icon: "bi-display" },
-    { name: "BACKEND", tech: "Express.js / Spring Boot / Lumen", icon: "bi-cpu" },
-    { name: "DATABASE", tech: "MySQL / Relational Database", icon: "bi-database" },
-    { name: "AI / RAG", tech: "Milvus / LLM / Vector Search", icon: "bi-stars" },
-    { name: "INTEGRATION", tech: "LINE OA / Azure AD / Webhooks", icon: "bi-diagram-2" },
-    { name: "CI/CD", tech: "GitLab CI/CD / Docker Compose", icon: "bi-gear-wide-connected" },
-    { name: "PRODUCTION", tech: "Containerized & Monitored", icon: "bi-rocket-takeoff" },
+  workExperiences: [
+    {
+      role: "Software Developer, Qonnect (SCG Group)",
+      period: "Jan 2026 - Present",
+      subInfo: "BIIC Co., Ltd. - Qonnect (SCG Group) | Internship: Jan – Apr 2026 | Contract: May – Dec 2026",
+      bullets: [
+        "Developed a full-stack CRM to help Sales teams manage leads, opportunities, and partner registrations in one place, making deal tracking easier.",
+        "Connected quotations with sales opportunities and purchase orders, reducing duplicate data entry between Sales and Finance workflows.",
+        "Built sales dashboards and revenue forecasts, helping managers monitor pipeline progress and make better-informed decisions.",
+        "Implemented role-based access control and duplicate-registration checks to improve data consistency and prevent registration conflicts.",
+        "Developed and tested AI/RAG and LINE OA assistant features to help partners access product information and understand deal registration processes.",
+      ],
+    },
+    {
+      role: "Full-Stack Developer, MG Solution Co., Ltd.",
+      period: "May 2024 - Sep 2025",
+      subInfo: "Project: Disabled Persons Employment Report Submission System (Government)",
+      bullets: [
+        "Designed and developed web application features using Vue.js and PHP (Lumen), making employment reporting workflows easier to navigate.",
+        "Built document upload and data validation features to simplify submissions and help prevent incomplete or incorrect information.",
+        "Translated client requirements into user-friendly forms and registration workflows, making the reporting process more straightforward for users.",
+      ],
+    },
+    {
+      role: "UX/UI Designer & Frontend Developer, MG Solution Co., Ltd.",
+      period: "Apr 2024 - Dec 2024",
+      subInfo: "Project: Gold Pawn System (Private Sector)",
+      bullets: [
+        "Designed and developed responsive interfaces using Vue.js to make daily business workflows easier to use.",
+        "Integrated drag-and-drop file uploads and REST APIs, simplifying document handling and supporting more consistent data entry.",
+      ],
+    },
   ],
   education: {
-    sectionNum: "05",
-    title: "EDUCATION",
     university: "University of the Thai Chamber of Commerce (UTCC)",
-    degree: "Bachelor of Science",
-    major: "Computer Science",
-    gpax: "3.52",
-    status: "Final-Year Student",
-    expectedGraduation: "2026",
+    period: "2022 – 2026",
+    faculty: "Science and Technology",
+    degree: "Bachelor of Science Program in Computer Science",
+    gpax: "3.52 (Second-Class Honors)",
+  },
+  additionalInformation: {
+    technicalSkills:
+      "Frontend: Nuxt 3, Vue 3, React | Backend: Node.js, Express.js, PHP (Lumen), Java (Spring Boot) | Databases: MySQL, MongoDB, Milvus | AI & Tools: Hermes Agent, OpenRouter, RESTful APIs, Docker, GitLab CI/CD, Git, Business Process Automation.",
+    languages: "Thai (Native), English (A2).",
+    activities:
+      "Full-Stack Developer Intern at Qonnect, developing enterprise CRM solutions, AI integrations, and workflow automation. Contributed to multiple web application projects for university, private-sector, and government organizations.",
   },
 };
 
 export const HERO_TECH_STACK = [
   {
     id: "frontend",
-    title: "Nuxt 3  /  Vue 3",
+    title: "Nuxt 3 / Vue 3",
     subtitle: "Frontend Framework",
     iconType: "vue",
   },
   {
     id: "backend",
-    title: "Node.js  /  Express",
+    title: "Node.js / Express",
     subtitle: "Backend Runtime",
     iconType: "node",
   },
@@ -954,9 +569,8 @@ export const HERO_TECH_STACK = [
   },
   {
     id: "ai",
-    title: "RAG  /  AI Agent",
-    subtitle: "AI Integration",
+    title: "AI / RAG",
+    subtitle: "LLM & Integration",
     iconType: "ai",
   },
 ];
-

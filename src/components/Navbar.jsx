@@ -1,7 +1,7 @@
 // src/components/Navbar.jsx
 import { useState, useEffect } from "react";
 
-export default function Navbar({ activeSection, currentView, onNavigate }) {
+export default function Navbar({ activeSection, currentView, onNavigate, onOpenResume }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -14,15 +14,14 @@ export default function Navbar({ activeSection, currentView, onNavigate }) {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Navigation Order: Home | About | Projects | Experience | Skills | Contact
   const navLinks = [
     { id: "hero", label: "Home", type: "section" },
-    { id: "what-i-do", label: "What I Do", type: "section" },
     { id: "about", label: "About", type: "section" },
     { id: "projects", label: "Projects", type: "section" },
-    { id: "skills", label: "Skills", type: "section" },
-    { id: "process", label: "Process", type: "section" },
     { id: "experience", label: "Experience", type: "section" },
-    { id: "resume", label: "Resume", type: "page" },
+    { id: "skills", label: "Skills", type: "section" },
+    { id: "contact", label: "Contact", type: "section" },
   ];
 
   const handleNavClick = (e, link) => {
@@ -77,15 +76,26 @@ export default function Navbar({ activeSection, currentView, onNavigate }) {
           ))}
         </nav>
 
-        {/* Final CTA Button */}
+        {/* Distinct Resume & CTA Action Buttons */}
         <div className="nav-actions">
+          {/* Resume button that directly opens the Resume Modal */}
+          <button
+            type="button"
+            className="nav-link-resume"
+            onClick={onOpenResume}
+            title="เปิดดูเรซูเม่ (Modal)"
+          >
+            <span>Resume</span>
+            <span className="nav-resume-arrow">→</span>
+          </button>
+
           <a
             href="#contact"
             className="btn-nav-cta"
             onClick={(e) => handleNavClick(e, { id: "contact", type: "section" })}
           >
             <i className="bi bi-chat-dots-fill"></i>
-            <span>Contact Me</span>
+            <span>Contact</span>
           </a>
         </div>
 
@@ -112,10 +122,26 @@ export default function Navbar({ activeSection, currentView, onNavigate }) {
               {link.label}
             </a>
           ))}
+
+          <button
+            type="button"
+            className="nav-link-resume mobile-drawer-resume"
+            onClick={() => {
+              setMobileMenuOpen(false);
+              if (onOpenResume) onOpenResume();
+            }}
+          >
+            <span style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+              <i className="bi bi-file-earmark-pdf-fill" style={{ color: "#2563eb" }}></i>
+              <span>Resume</span>
+            </span>
+            <span className="nav-resume-arrow">→</span>
+          </button>
+
           <a
             href="#contact"
             className="btn-nav-cta"
-            style={{ width: "fit-content", marginTop: "8px" }}
+            style={{ width: "fit-content", marginTop: "4px" }}
             onClick={(e) => handleNavClick(e, { id: "contact", type: "section" })}
           >
             <i className="bi bi-chat-dots-fill"></i>

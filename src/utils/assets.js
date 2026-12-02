@@ -25,8 +25,12 @@ export function getAssetUrl(path) {
 
   const base = import.meta.env.BASE_URL || "./";
   const prefix = base.endsWith("/") ? base : `${base}/`;
+  const encodedPath = cleanPath
+    .split("/")
+    .map((segment) => encodeURIComponent(segment))
+    .join("/");
 
-  return `${prefix}${cleanPath}`;
+  return `${prefix}${encodedPath}`;
 }
 
 /**

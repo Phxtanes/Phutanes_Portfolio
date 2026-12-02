@@ -2,22 +2,18 @@
 import { useState, useEffect } from "react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
-import WhatIDo from "./components/WhatIDo";
-import AboutMe from "./components/AboutMe";
 import Projects from "./components/Projects";
-import Skills from "./components/Skills";
-import DevelopmentProcess from "./components/DevelopmentProcess";
 import Experience from "./components/Experience";
+import Skills from "./components/Skills";
+import AboutMe from "./components/AboutMe";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
-import ResumePage from "./components/ResumePage";
-import CaseStudyModal from "./components/CaseStudyModal";
-import { PROJECTS_DATA } from "./data/portfolioData";
+import ResumeModal from "./components/ResumeModal";
 
 export default function App() {
-  const [currentView, setCurrentView] = useState("portfolio"); // 'portfolio' | 'resume'
+  const [currentView, setCurrentView] = useState("portfolio");
   const [activeSection, setActiveSection] = useState("hero");
-  const [activeCaseStudyProject, setActiveCaseStudyProject] = useState(null);
+  const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [showScrollTop, setShowScrollTop] = useState(false);
 
@@ -25,20 +21,16 @@ export default function App() {
   useEffect(() => {
     const handleHashChange = () => {
       const hash = window.location.hash.replace("#", "");
-      if (hash === "resume") {
-        setCurrentView("resume");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      } else {
-        setCurrentView("portfolio");
-        if (hash) {
-          setTimeout(() => {
-            const target = document.getElementById(hash);
-            if (target) {
-              const offsetPosition = target.getBoundingClientRect().top + window.pageYOffset - 80;
-              window.scrollTo({ top: offsetPosition, behavior: "smooth" });
-            }
-          }, 100);
-        }
+      if (hash === "resume" || hash === "resume1") {
+        setIsResumeModalOpen(true);
+      } else if (hash) {
+        setTimeout(() => {
+          const target = document.getElementById(hash);
+          if (target) {
+            const offsetPosition = target.getBoundingClientRect().top + window.pageYOffset - 80;
+            window.scrollTo({ top: offsetPosition, behavior: "smooth" });
+          }
+        }, 100);
       }
     };
 
@@ -67,8 +59,8 @@ export default function App() {
 
     revealElements.forEach((el) => revealObserver.observe(el));
 
-    // Active Section Spy & Scroll Progress Indicator
-    const sections = ["hero", "what-i-do", "about", "projects", "skills", "process", "experience", "contact"];
+    // Active Section Spy & Scroll Progress Indicator (6 Core Sections)
+    const sections = ["hero", "about", "projects", "experience", "skills", "contact"];
     const handleScroll = () => {
       // Calculate Scroll Progress
       const scrollY = window.scrollY;
@@ -105,10 +97,9 @@ export default function App() {
 
   // Unified navigation handler
   const handleNavigate = (view, targetSection = null) => {
-    if (view === "resume") {
-      setCurrentView("resume");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      window.location.hash = "resume";
+    if (view === "resume" || view === "resume1" || view === "resume-page") {
+      setIsResumeModalOpen(true);
+      return;
     } else {
       setCurrentView("portfolio");
       window.location.hash = targetSection || "hero";
@@ -127,27 +118,6 @@ export default function App() {
     }
   };
 
-  const handleOpenCaseStudy = (projectId) => {
-    const proj = PROJECTS_DATA.find((p) => p.id === projectId);
-    if (proj) {
-      setActiveCaseStudyProject(proj);
-    }
-  };
-
-  const handleNextCaseStudy = () => {
-    if (!activeCaseStudyProject) return;
-    const currentIndex = PROJECTS_DATA.findIndex((p) => p.id === activeCaseStudyProject.id);
-    const nextIndex = (currentIndex + 1) % PROJECTS_DATA.length;
-    setActiveCaseStudyProject(PROJECTS_DATA[nextIndex]);
-  };
-
-  const handlePrevCaseStudy = () => {
-    if (!activeCaseStudyProject) return;
-    const currentIndex = PROJECTS_DATA.findIndex((p) => p.id === activeCaseStudyProject.id);
-    const prevIndex = (currentIndex - 1 + PROJECTS_DATA.length) % PROJECTS_DATA.length;
-    setActiveCaseStudyProject(PROJECTS_DATA[prevIndex]);
-  };
-
   return (
     <div className="portfolio-app-root">
       {/* 00. Top Reading / Scroll Progress Bar */}
@@ -162,49 +132,38 @@ export default function App() {
         activeSection={activeSection}
         currentView={currentView}
         onNavigate={handleNavigate}
+        onOpenResume={() => setIsResumeModalOpen(true)}
       />
 
       <main>
-        {currentView === "resume" ? (
-          /* Dedicated Resume Page */
-          <ResumePage
-            onOpenCaseStudy={handleOpenCaseStudy}
-            onNavigateToSection={(sectionId) => handleNavigate("portfolio", sectionId)}
-          />
-        ) : (
-          /* Main Portfolio Sections */
-          <>
-            {/* 02. Hero Section */}
-            <Hero />
+        {/* Main Portfolio — 6 Reorganized Core Sections */}
+        {/* 01. Hero */}
+        <Hero />
 
-            {/* 03. What I Do */}
-            <WhatIDo />
+        {/* 02. About Me & Education */}
+        <AboutMe />
 
-            {/* 04. About Me */}
-            <AboutMe />
+        {/* 03. Featured Systems & Projects */}
+        <Projects />
 
-            {/* 05. My Projects */}
-            <Projects />
+        {/* 04. Work Experience */}
+        <Experience />
 
-            {/* 06. Skills & Technologies */}
-            <Skills />
+        {/* 05. Skills & Technologies */}
+        <Skills />
 
-            {/* 07. Development Process */}
-            <DevelopmentProcess />
-
-            {/* 08. Experience Timeline */}
-            <Experience />
-
-            {/* 09. Contact Section */}
-            <Contact />
-          </>
-        )}
+        {/* 06. Contact */}
+        <Contact />
       </main>
 
-      {/* 10. Footer */}
-      <Footer onNavigate={handleNavigate} />
+      {/* Footer */}
+      <Footer
+        currentView={currentView}
+        onNavigate={handleNavigate}
+        onOpenResume={() => setIsResumeModalOpen(true)}
+      />
 
-      {/* 11. Floating Back-to-Top Button with Circular Progress */}
+      {/* Floating Back-to-Top Button with Circular Progress */}
       {showScrollTop && (
         <button
           className="scroll-to-top-btn"
@@ -227,13 +186,10 @@ export default function App() {
         </button>
       )}
 
-      {/* Global Case Study Modal */}
-      {activeCaseStudyProject && (
-        <CaseStudyModal
-          project={activeCaseStudyProject}
-          onClose={() => setActiveCaseStudyProject(null)}
-          onNextProject={handleNextCaseStudy}
-          onPrevProject={handlePrevCaseStudy}
+      {/* Global Resume PDF Modal */}
+      {isResumeModalOpen && (
+        <ResumeModal
+          onClose={() => setIsResumeModalOpen(false)}
         />
       )}
     </div>

@@ -1,83 +1,97 @@
 // src/components/Footer.jsx
 
-export default function Footer({ onNavigate }) {
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+export default function Footer({ currentView, onNavigate, onOpenResume }) {
+  const scrollToTop = (e) => {
+    if (e) e.preventDefault();
+    const isResume = currentView === "resume" || window.location.hash === "#resume" || window.location.hash === "#resume1";
+    if (isResume && onNavigate) {
+      onNavigate("portfolio", "hero");
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   };
 
   const handleLinkClick = (e, targetView, targetSection) => {
-    e.preventDefault();
     if (onNavigate) {
+      e.preventDefault();
       onNavigate(targetView, targetSection);
     }
   };
 
   return (
     <footer className="site-footer">
-      <div className="container footer-container">
-        {/* Left Monogram */}
-        <a
-          href="#hero"
-          className="nav-brand"
-          onClick={(e) => handleLinkClick(e, "portfolio", "hero")}
-        >
-          <div className="brand-icon" style={{ width: "36px", height: "36px", fontSize: "0.95rem" }}>
-            &lt;/&gt;
-          </div>
-          <div className="brand-text">
-            <span className="brand-name" style={{ fontSize: "0.95rem" }}>PHUTANES</span>
-            <span className="brand-title" style={{ fontSize: "0.65rem" }}>DEVELOPER</span>
-          </div>
-        </a>
+      <div className="container">
+        {/* Top Row: Brand & Navigation + Back to Top */}
+        <div className="footer-top-row">
+          {/* Brand */}
+          <a
+            href="#hero"
+            className="footer-brand"
+            onClick={(e) => handleLinkClick(e, "portfolio", "hero")}
+            aria-label="Back to top"
+          >
+            <div className="footer-brand-icon">
+              &lt;/&gt;
+            </div>
+            <div className="footer-brand-text">
+              <span className="footer-brand-name">PHUTANES</span>
+              <span className="footer-brand-title">Software Developer</span>
+            </div>
+          </a>
 
-        {/* Center Copyright */}
-        <div className="footer-copyright">
-          © {new Date().getFullYear()} Phutanes Trisiri. phutanes.tri@gmail.com.
+          {/* Navigation Links and Back to Top Button */}
+          <div className="footer-actions">
+            <nav className="footer-nav" aria-label="Footer Navigation">
+              <a
+                href="#projects"
+                className="footer-link"
+                onClick={(e) => handleLinkClick(e, "portfolio", "projects")}
+              >
+                Projects
+              </a>
+              <a
+                href="#about"
+                className="footer-link"
+                onClick={(e) => handleLinkClick(e, "portfolio", "about")}
+              >
+                About
+              </a>
+              <button
+                type="button"
+                className="footer-link footer-link-btn"
+                onClick={(e) => {
+                  e.preventDefault();
+                  if (onOpenResume) onOpenResume();
+                }}
+                title="เปิดดูเรซูเม่ (Modal)"
+              >
+                Resume
+              </button>
+            </nav>
+
+            <button
+              type="button"
+              className="footer-back-to-top"
+              onClick={scrollToTop}
+              aria-label="Back to top"
+              title="Back to top"
+            >
+              <i className="bi bi-arrow-up"></i>
+            </button>
+          </div>
         </div>
 
-        {/* Right Nav Links & Back to Top */}
-        <div style={{ display: "flex", alignItems: "center", gap: "20px" }}>
-          <nav className="footer-nav">
-            <a
-              href="#hero"
-              className="footer-link"
-              onClick={(e) => handleLinkClick(e, "portfolio", "hero")}
-            >
-              Home
-            </a>
-            <a
-              href="#about"
-              className="footer-link"
-              onClick={(e) => handleLinkClick(e, "portfolio", "about")}
-            >
-              About
-            </a>
-            <a
-              href="#projects"
-              className="footer-link"
-              onClick={(e) => handleLinkClick(e, "portfolio", "projects")}
-            >
-              Projects
-            </a>
-            <a
-              href="#resume"
-              className="footer-link"
-              onClick={(e) => handleLinkClick(e, "resume")}
-            >
-              Resume
-            </a>
-            <a
-              href="#contact"
-              className="footer-link"
-              onClick={(e) => handleLinkClick(e, "portfolio", "contact")}
-            >
-              Contact
-            </a>
-          </nav>
+        {/* Divider */}
+        <div className="footer-divider"></div>
 
-          <button className="btn-back-to-top" onClick={scrollToTop} aria-label="Scroll back to top">
-            <i className="bi bi-arrow-up"></i>
-          </button>
+        {/* Bottom Row: Copyright & Location */}
+        <div className="footer-bottom-row">
+          <span className="footer-copyright">
+            © {new Date().getFullYear()} Phutanes Trisiri. All rights reserved.
+          </span>
+          <span className="footer-location">
+            Bangkok, Thailand
+          </span>
         </div>
       </div>
     </footer>

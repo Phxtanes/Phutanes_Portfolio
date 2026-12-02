@@ -1,83 +1,54 @@
 // src/components/Experience.jsx
-import { EXPERIENCE_DATA } from "../data/portfolioData";
-import { resolveTechIcon } from "../utils/techIcons";
+import { RESUME_DATA } from "../data/portfolioData";
 
 export default function Experience() {
+  const experiences = RESUME_DATA.workExperiences;
+
   return (
     <section id="experience" className="experience-section">
       <div className="container">
         {/* Section Header */}
-        <div style={{ textAlign: "center", maxWidth: "680px", margin: "0 auto" }} className="reveal-on-scroll">
+        <div className="experience-header-row reveal-on-scroll is-visible">
           <span className="section-label">
-            <i className="bi bi-clock-history"></i> CAREER & BACKGROUND
+            <i className="bi bi-briefcase"></i> EXPERIENCE
           </span>
-          <h2 className="section-title">Professional Experience</h2>
-          <p className="section-subtitle" style={{ margin: "0 auto" }}>
-            ประวัติการทำงานและประสบการณ์จริงในการพัฒนาระบบระดับ Production จากการฝึกงานใน Software House และพื้นฐานทางวิทยาการคอมพิวเตอร์ที่เข้มข้น
+          <h2 className="section-title">Work Experience</h2>
+          <p className="section-subtitle">
+            ประสบการณ์ทำงานด้านพัฒนาซอฟต์แวร์ ทั้งระบบภายในองค์กรและเว็บแอปพลิเคชันสำหรับภาครัฐและเอกชน
           </p>
         </div>
 
-        {/* Timeline */}
-        <div className="timeline-wrapper">
-          {EXPERIENCE_DATA.map((exp, idx) => (
-            <div className="timeline-item reveal-on-scroll" key={idx}>
-              <div className="timeline-marker" />
-
-              <div className={`experience-card ${idx === 0 ? "highlighted" : ""}`}>
-                <div className="experience-card-header">
-                  <div>
-                    <h3 className="exp-role-title">{exp.role}</h3>
-                    <div className="exp-company-period">
-                      <span className="exp-company">{exp.company}</span>
-                      <span>•</span>
-                      <span>{exp.year} ({exp.period})</span>
-                    </div>
-                  </div>
-                  <span className="exp-badge">{exp.badge}</span>
+        {/* Experience Cards Stack (Matching Resume Page / Reference Design) */}
+        <div className="experience-cards-stack">
+          {experiences.map((exp, idx) => (
+            <article
+              className="experience-resume-card reveal-on-scroll is-visible"
+              key={idx}
+            >
+              <div className="exp-resume-card-header">
+                <div className="exp-resume-card-title-group">
+                  <h3 className="exp-resume-role">{exp.role}</h3>
+                  {exp.subInfo && (
+                    <p className="exp-resume-subinfo">{exp.subInfo}</p>
+                  )}
                 </div>
+                <span className="exp-resume-period-pill">{exp.period}</span>
+              </div>
 
-                <p className="exp-summary">{exp.summaryTh || exp.summary}</p>
-
-                <h4 className="exp-responsibilities-title">หน้าที่และความรับผิดชอบหลัก (Key Responsibilities):</h4>
-                <ul className="exp-responsibilities-list">
-                  {exp.responsibilities.map((resp, rIdx) => (
-                    <li key={rIdx}>
-                      <i className="bi bi-check2-circle"></i>
-                      <span>{resp}</span>
+              {exp.bullets && exp.bullets.length > 0 && (
+                <ul className="exp-resume-bullets-list">
+                  {exp.bullets.map((bullet, bIdx) => (
+                    <li key={bIdx}>
+                      <span className="exp-resume-arrow" aria-hidden="true">→</span>
+                      <span>{bullet}</span>
                     </li>
                   ))}
                 </ul>
-
-                <div style={{ marginTop: "16px" }}>
-                  <div className="exp-tech-tags">
-                    {exp.technologies.map((tech) => {
-                      const iconInfo = resolveTechIcon(tech);
-                      return (
-                        <span className="exp-tech-tag" key={tech}>
-                          {iconInfo.type === "image" ? (
-                            <img
-                              src={iconInfo.src}
-                              alt={tech}
-                              className="exp-tech-icon-img"
-                              onError={(e) => {
-                                e.target.style.display = "none";
-                              }}
-                            />
-                          ) : (
-                            <i className={`bi ${iconInfo.iconClass} exp-tech-icon-bi`}></i>
-                          )}
-                          <span>{tech}</span>
-                        </span>
-                      );
-                    })}
-                  </div>
-                </div>
-              </div>
-            </div>
+              )}
+            </article>
           ))}
         </div>
       </div>
     </section>
   );
 }
-

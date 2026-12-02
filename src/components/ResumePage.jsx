@@ -1,15 +1,12 @@
 // src/components/ResumePage.jsx
-import { useState } from "react";
 import { RESUME_DATA, PERSONAL_INFO } from "../data/portfolioData";
-import { getAssetUrl, handleImageError } from "../utils/assets";
+import { getAssetUrl } from "../utils/assets";
 
-export default function ResumePage({ onOpenCaseStudy, onNavigateToSection }) {
-  const [activeWorkflowIndex, setActiveWorkflowIndex] = useState(null);
-
+export default function ResumePage({ onNavigateToSection }) {
   const handleDownload = () => {
     const link = document.createElement("a");
     link.href = getAssetUrl(PERSONAL_INFO.contact.resumePdf);
-    link.download = "Phutanes Trisiri - Resume.pdf";
+    link.download = "Phutanes Trisiri-Resume.pdf";
     link.click();
   };
 
@@ -23,7 +20,7 @@ export default function ResumePage({ onOpenCaseStudy, onNavigateToSection }) {
           <div className="resume-hero-top">
             <div>
               <span className="resume-hero-badge">
-                <i className="bi bi-file-earmark-person-fill"></i> PROFESSIONAL PROFILE
+                <i className="bi bi-file-earmark-person-fill"></i> CURRICULUM VITAE
               </span>
               <h1 className="resume-hero-name">{RESUME_DATA.header.name}</h1>
               <h2 className="resume-hero-role">{RESUME_DATA.header.role}</h2>
@@ -54,143 +51,33 @@ export default function ResumePage({ onOpenCaseStudy, onNavigateToSection }) {
         </header>
 
         {/* ==============================================================
-            02. PROFESSIONAL EXPERIENCE (01)
+            02. WORK EXPERIENCE
             ============================================================== */}
         <section className="resume-section">
           <div className="resume-section-heading">
-            <span className="resume-section-num">{RESUME_DATA.experience.sectionNum}</span>
+            <span className="resume-section-num">01</span>
             <div className="resume-heading-text">
-              <h3 className="resume-section-title">{RESUME_DATA.experience.title}</h3>
-              <p className="resume-section-subtitle">ประสบการณ์การพัฒนาระบบซอฟต์แวร์ระดับองค์กรจริง</p>
+              <h3 className="resume-section-title">WORK EXPERIENCE</h3>
+              <p className="resume-section-subtitle">ประสบการณ์การทำงานจริงและการพัฒนาระบบระดับ Production</p>
             </div>
           </div>
 
-          <div className="resume-experience-card">
-            <div className="exp-card-top">
-              <div>
-                <h4 className="exp-card-role">{RESUME_DATA.experience.role}</h4>
-                <div className="exp-card-meta">
-                  <span className="exp-card-company">{RESUME_DATA.experience.company}</span>
-                  <span className="exp-dot">•</span>
-                  <span className="exp-card-year">{RESUME_DATA.experience.year}</span>
-                </div>
-              </div>
-              <span className="exp-status-pill">Production CRM Platform</span>
-            </div>
-
-            <p className="exp-card-description">{RESUME_DATA.experience.description}</p>
-
-            <ul className="resume-bullets-list">
-              {RESUME_DATA.experience.bullets.map((bullet, idx) => (
-                <li key={idx}>
-                  <i className="bi bi-arrow-right-short"></i>
-                  <span>{bullet}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        {/* ==============================================================
-            03. SELECTED PROFESSIONAL PROJECT (02)
-            ============================================================== */}
-        <section className="resume-section">
-          <div className="resume-section-heading">
-            <span className="resume-section-num">{RESUME_DATA.selectedWork.sectionNum}</span>
-            <div className="resume-heading-text">
-              <h3 className="resume-section-title">{RESUME_DATA.selectedWork.title}</h3>
-              <p className="resume-section-subtitle">ผลงานและระบบเด่นระดับองค์กร (Flagship System)</p>
-            </div>
-          </div>
-
-          <div className="resume-featured-project-card">
-            <div className="featured-project-grid">
-              {/* Project Mockup Visual / Tech Banner (No raw image) */}
-              <div className="featured-project-media resume-tech-banner">
-                <div className="project-tech-grid-bg" />
-                <div className="project-tech-watermark-icon">
-                  <i className="bi bi-diagram-3-fill"></i>
-                </div>
-                <div className="featured-banner-center">
-                  <div className="project-icon-avatar large">
-                    <i className="bi bi-building-gear"></i>
+          <div className="resume-experience-list">
+            {RESUME_DATA.workExperiences.map((exp, idx) => (
+              <div className="resume-experience-card" key={idx}>
+                <div className="exp-card-top">
+                  <div>
+                    <h4 className="exp-card-role">{exp.role}</h4>
+                    {exp.subInfo && <p className="exp-card-subinfo">{exp.subInfo}</p>}
                   </div>
-                  <span className="featured-badge-pill">Enterprise B2B CRM</span>
-                </div>
-                <div className="featured-banner-foot">
-                  <span className="project-banner-tech-tag">Nuxt 3</span>
-                  <span className="project-banner-tech-tag">Express</span>
-                  <span className="project-banner-tech-tag">MySQL</span>
-                  <span className="project-banner-tech-tag">Milvus (RAG)</span>
-                </div>
-              </div>
-
-              {/* Project Info & Breakdown */}
-              <div className="featured-project-info">
-                <span className="featured-tagline">B2B CRM & SALES PLATFORM</span>
-                <h4 className="featured-project-name">{RESUME_DATA.selectedWork.name}</h4>
-                <p className="featured-project-sub">{RESUME_DATA.selectedWork.subName}</p>
-
-                <div className="featured-meta-block">
-                  <span className="featured-block-label">MY ROLE</span>
-                  <div className="featured-chips-row">
-                    {RESUME_DATA.selectedWork.roles.map((r) => (
-                      <span className="featured-role-chip" key={r}>
-                        {r}
-                      </span>
-                    ))}
-                  </div>
+                  <span className="exp-period-pill">{exp.period}</span>
                 </div>
 
-                <div className="featured-meta-block">
-                  <span className="featured-block-label">WHAT I WORKED ON</span>
-                  <div className="featured-chips-row">
-                    {RESUME_DATA.selectedWork.modulesWorkedOn.map((m) => (
-                      <span className="featured-module-chip" key={m}>
-                        {m}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="featured-action-row">
-                  <button
-                    className="btn-open-case-study"
-                    onClick={() => onOpenCaseStudy(RESUME_DATA.selectedWork.projectId)}
-                  >
-                    <span>VIEW FULL CASE STUDY</span>
-                    <i className="bi bi-arrow-right"></i>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ==============================================================
-            04. ENGINEERING CAPABILITIES (03)
-            ============================================================== */}
-        <section className="resume-section">
-          <div className="resume-section-heading">
-            <span className="resume-section-num">{RESUME_DATA.engineeringCapabilities.sectionNum}</span>
-            <div className="resume-heading-text">
-              <h3 className="resume-section-title">{RESUME_DATA.engineeringCapabilities.title}</h3>
-              <p className="resume-section-subtitle">จำแนกตามสายงานเทคโนโลยีและความเชี่ยวชาญ</p>
-            </div>
-          </div>
-
-          <div className="engineering-caps-grid">
-            {RESUME_DATA.engineeringCapabilities.groups.map((group) => (
-              <div className="capability-editorial-card" key={group.num}>
-                <div className="capability-card-header">
-                  <span className="capability-group-num">{group.num} / {group.name}</span>
-                  <i className={`bi ${group.icon} capability-group-icon`}></i>
-                </div>
-                <ul className="capability-editorial-items">
-                  {group.items.map((item, idx) => (
-                    <li key={idx}>
-                      <span className="item-bullet-dash">—</span>
-                      <span>{item}</span>
+                <ul className="resume-bullets-list">
+                  {exp.bullets.map((bullet, bIdx) => (
+                    <li key={bIdx}>
+                      <i className="bi bi-arrow-right-short"></i>
+                      <span>{bullet}</span>
                     </li>
                   ))}
                 </ul>
@@ -198,121 +85,15 @@ export default function ResumePage({ onOpenCaseStudy, onNavigateToSection }) {
             ))}
           </div>
         </section>
-      </div>
 
-      {/* ==============================================================
-          05. VISUAL SECTION: "BEYOND THE CODE" (Dark Navy Canvas)
-          ============================================================== */}
-      <section className="beyond-the-code-section">
-        <div className="container">
-          <div className="beyond-header reveal-on-scroll is-visible">
-            <span className="section-label light">
-              <i className="bi bi-bezier2"></i> {RESUME_DATA.howIWork.label}
-            </span>
-            <h2 className="beyond-title">{RESUME_DATA.howIWork.heading}</h2>
-            <p className="beyond-subtitle">
-              การเปลี่ยนโจทย์และความท้าทายทางธุรกิจสู่ระบบซอฟต์แวร์ Production ที่เสถียรผ่านกระบวนการทางวิศวกรรมที่เป็นระบบ
-            </p>
-          </div>
-
-          {/* Interactive Process Pipeline */}
-          <div className="beyond-workflow-pipeline">
-            <div className="beyond-pipeline-track" />
-            <div className="beyond-nodes-grid">
-              {RESUME_DATA.howIWork.steps.map((step, idx) => (
-                <div
-                  key={idx}
-                  className={`beyond-node-card ${activeWorkflowIndex === idx ? "active" : ""}`}
-                  onMouseEnter={() => setActiveWorkflowIndex(idx)}
-                  onMouseLeave={() => setActiveWorkflowIndex(null)}
-                >
-                  <div className="node-step-badge">0{idx + 1}</div>
-                  <h5 className="node-step-name">{step.name}</h5>
-                  <p className="node-step-desc">{step.desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <div className="container">
         {/* ==============================================================
-            06. BUSINESS & PRODUCT KNOWLEDGE (04)
+            03. EDUCATION
             ============================================================== */}
         <section className="resume-section">
           <div className="resume-section-heading">
-            <span className="resume-section-num">{RESUME_DATA.businessKnowledge.sectionNum}</span>
+            <span className="resume-section-num">02</span>
             <div className="resume-heading-text">
-              <h3 className="resume-section-title">{RESUME_DATA.businessKnowledge.title}</h3>
-              <p className="resume-section-subtitle">เชื่อมโยงเป้าหมายทางธุรกิจเข้ากับสถาปัตยกรรมซอฟต์แวร์</p>
-            </div>
-          </div>
-
-          <div className="business-product-grid">
-            {RESUME_DATA.businessKnowledge.items.map((item, idx) => (
-              <div className="business-item-card" key={idx}>
-                <h4 className="business-card-title">{item.title}</h4>
-                <p className="business-card-desc">{item.desc}</p>
-
-                {item.flow && (
-                  <div className="sales-flow-diagram">
-                    {item.flow.map((stage, sIdx) => (
-                      <div key={sIdx} className="sales-stage-step">
-                        <span className="sales-stage-pill">{stage}</span>
-                        {sIdx !== item.flow.length - 1 && (
-                          <i className="bi bi-arrow-right sales-arrow"></i>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* ==============================================================
-            07. TECHNICAL HIGHLIGHT / ARCHITECTURE PIPELINE
-            ============================================================== */}
-        <section className="resume-section">
-          <div className="resume-section-heading">
-            <span className="resume-section-num"><i className="bi bi-diagram-3-fill"></i></span>
-            <div className="resume-heading-text">
-              <h3 className="resume-section-title">FULL-STACK DELIVERY PIPELINE</h3>
-              <p className="resume-section-subtitle">กระบวนการพัฒนาและส่งมอบซอฟต์แวร์แบบครบวงจร</p>
-            </div>
-          </div>
-
-          <div className="arch-pipeline-container">
-            <div className="arch-pipeline-grid">
-              {RESUME_DATA.architecturePipeline.map((step, idx) => (
-                <div className="arch-pipeline-step" key={idx}>
-                  <div className="arch-step-icon">
-                    <i className={`bi ${step.icon}`}></i>
-                  </div>
-                  <span className="arch-step-name">{step.name}</span>
-                  <span className="arch-step-tech">{step.tech}</span>
-                  {idx !== RESUME_DATA.architecturePipeline.length - 1 && (
-                    <div className="arch-step-connector">
-                      <i className="bi bi-chevron-right connector-desktop"></i>
-                      <i className="bi bi-chevron-down connector-mobile"></i>
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ==============================================================
-            08. EDUCATION (05)
-            ============================================================== */}
-        <section className="resume-section">
-          <div className="resume-section-heading">
-            <span className="resume-section-num">{RESUME_DATA.education.sectionNum}</span>
-            <div className="resume-heading-text">
-              <h3 className="resume-section-title">{RESUME_DATA.education.title}</h3>
+              <h3 className="resume-section-title">EDUCATION</h3>
               <p className="resume-section-subtitle">วุฒิการศึกษาและพื้นฐานทางวิชาการ</p>
             </div>
           </div>
@@ -324,13 +105,13 @@ export default function ResumePage({ onOpenCaseStudy, onNavigateToSection }) {
               </div>
               <div>
                 <h4 className="edu-degree">
-                  {RESUME_DATA.education.degree} in {RESUME_DATA.education.major}
+                  {RESUME_DATA.education.degree}
                 </h4>
                 <div className="edu-uni-name">{RESUME_DATA.education.university}</div>
                 <div className="edu-sub-meta">
-                  <span>{RESUME_DATA.education.status}</span>
+                  <span>{RESUME_DATA.education.faculty}</span>
                   <span className="exp-dot">•</span>
-                  <span>Expected Graduation: {RESUME_DATA.education.expectedGraduation}</span>
+                  <span>{RESUME_DATA.education.period}</span>
                 </div>
               </div>
             </div>
@@ -338,40 +119,84 @@ export default function ResumePage({ onOpenCaseStudy, onNavigateToSection }) {
             <div className="edu-gpax-badge">
               <span className="gpax-label">GPAX</span>
               <span className="gpax-value">{RESUME_DATA.education.gpax}</span>
-              <span className="gpax-honor">{RESUME_DATA.education.honors}</span>
             </div>
           </div>
         </section>
 
         {/* ==============================================================
-            09. RESUME CTA: "LET'S BUILD SOMETHING USEFUL."
+            04. ADDITIONAL INFORMATION
+            ============================================================== */}
+        <section className="resume-section">
+          <div className="resume-section-heading">
+            <span className="resume-section-num">03</span>
+            <div className="resume-heading-text">
+              <h3 className="resume-section-title">ADDITIONAL INFORMATION</h3>
+              <p className="resume-section-subtitle">ทักษะความเชี่ยวชาญทางเทคนิค ภาษา และกิจกรรม</p>
+            </div>
+          </div>
+
+          <div className="resume-additional-grid">
+            <div className="additional-info-card">
+              <div className="additional-card-header">
+                <i className="bi bi-code-square"></i>
+                <h4>Technical Skills</h4>
+              </div>
+              <p className="additional-card-text">
+                {RESUME_DATA.additionalInformation.technicalSkills}
+              </p>
+            </div>
+
+            <div className="additional-info-card">
+              <div className="additional-card-header">
+                <i className="bi bi-translate"></i>
+                <h4>Languages</h4>
+              </div>
+              <p className="additional-card-text">
+                {RESUME_DATA.additionalInformation.languages}
+              </p>
+            </div>
+
+            <div className="additional-info-card full-width">
+              <div className="additional-card-header">
+                <i className="bi bi-award"></i>
+                <h4>Activities & Contributions</h4>
+              </div>
+              <p className="additional-card-text">
+                {RESUME_DATA.additionalInformation.activities}
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* ==============================================================
+            05. CALL TO ACTION / NAVIGATION
             ============================================================== */}
         <section className="resume-cta-section">
           <div className="resume-cta-card">
             <h2 className="resume-cta-heading">LET'S BUILD SOMETHING USEFUL.</h2>
             <p className="resume-cta-sub">
-              Available for software engineering roles, B2B platform development, and collaborations.
+              พร้อมสำหรับการร่วมงานในตำแหน่ง Software Engineer / Full-Stack Developer เพื่อสร้างสรรค์ระบบงานที่มีคุณภาพ
             </p>
 
             <div className="resume-cta-actions">
               <button className="btn-primary-hero" onClick={handleDownload}>
                 <i className="bi bi-download"></i>
-                <span>DOWNLOAD RESUME ↓</span>
+                <span>Download Resume PDF</span>
               </button>
 
               <button
                 className="btn-secondary-hero"
                 onClick={() => onNavigateToSection("projects")}
               >
-                <span>VIEW MY PROJECTS →</span>
+                <span>View All 4 Projects →</span>
               </button>
 
               <button
-                className="btn-secondary-hero"
-                style={{ background: "var(--white)", borderColor: "var(--primary-blue)", color: "var(--primary-blue)" }}
+                className="btn-ghost-hero"
                 onClick={() => onNavigateToSection("contact")}
               >
-                <span>CONTACT ME →</span>
+                <i className="bi bi-envelope"></i>
+                <span>Contact Me</span>
               </button>
             </div>
           </div>

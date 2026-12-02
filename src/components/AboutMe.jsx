@@ -6,97 +6,110 @@ export default function AboutMe() {
   return (
     <section id="about" className="about-me-section">
       <div className="container">
-        <div className="about-grid">
-          {/* Left Column: Modern Portrait Frame with Glassmorphism Badges & Social Connect */}
-          <div className="about-visual reveal-on-scroll">
-            <div className="about-profile-composition">
-              {/* Pastel Arch Backdrop & Dots Pattern (matching reference design) */}
-              <div className="profile-arch-backdrop">
-                <div className="profile-arch-dots"></div>
+        <div className="about-card-box reveal-on-scroll is-visible">
+          <div className="about-grid">
+            {/* 1. About Me Content (Appears FIRST before Profile) */}
+            <div className="about-content">
+              <span className="section-label light">
+                <i className="bi bi-person-lines-fill"></i> ABOUT ME & EDUCATION
+              </span>
+              <h2 className="section-title light">
+                Developer with Strong Computer Science Foundations
+              </h2>
+
+              <div className="about-paragraphs">
+                <p className="about-story">
+                  I recently graduated with a degree in Computer Science from the{" "}
+                  <strong>University of the Thai Chamber of Commerce (UTCC)</strong>, with{" "}
+                  <strong>Second-Class Honors (GPAX 3.52)</strong>. During my studies, I had the opportunity to work on real-world projects, gaining experience in web development, both frontend and backend, as well as working with databases and APIs.
+                </p>
+
+                <p className="about-story">
+                  I enjoy <strong>finding ways to solve real problems through technology</strong>. I like understanding the challenges people face in their daily work and building systems that make their tasks easier. My goal is to create practical solutions that simplify workflows, reduce repetitive work, and help people work more efficiently.
+                </p>
               </div>
 
-              {/* Main Photo Card */}
-              <div className="about-profile-card">
-                <div className="about-profile-img-box">
-                  <img
-                    src={getAssetUrl(PERSONAL_INFO.contact.profileImg)}
-                    alt={PERSONAL_INFO.name}
-                    onError={(e) => handleImageError(e, PERSONAL_INFO.contact.altProfileImg)}
-                  />
+              {/* Integrated Education Card */}
+              <div className="about-education-card">
+                <div className="about-edu-icon-circle">
+                  <i className="bi bi-mortarboard-fill"></i>
+                </div>
+                <div className="about-edu-body">
+                  <div className="about-edu-top-row">
+                    <span className="about-edu-tag">UNIVERSITY EDUCATION</span>
+                    <span className="about-edu-gpax">
+                      <i className="bi bi-award-fill"></i> GPAX {PERSONAL_INFO.education.gpax}
+                    </span>
+                  </div>
+                  <h4 className="about-edu-degree">{PERSONAL_INFO.education.degree}</h4>
+                  <div className="about-edu-uni">
+                    <i className="bi bi-building"></i>
+                    <span>{PERSONAL_INFO.education.university}</span>
+                  </div>
+                  <div className="about-edu-meta">
+                    <span>
+                      <i className="bi bi-mortarboard"></i> {PERSONAL_INFO.education.faculty}
+                    </span>
+                    <span>•</span>
+                    <span>
+                      <i className="bi bi-calendar3"></i> {PERSONAL_INFO.education.period}
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>
 
-            {/* Social Connect Links */}
-            <div className="about-socials">
-              <a
-                href={PERSONAL_INFO.contact.github}
-                target="_blank"
-                rel="noreferrer"
-                className="social-btn"
-                aria-label="GitHub Profile"
-                title="GitHub"
-              >
-                <i className="bi bi-github"></i>
-              </a>
+            {/* 2. Profile Photo Frame & Social Icons (Appears AFTER About Me) */}
+            <div className="about-visual">
+              <div className="about-profile-composition">
+                <div className="profile-arch-backdrop">
+                  <div className="profile-arch-dots"></div>
+                </div>
 
-              <a
-                href={PERSONAL_INFO.contact.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                className="social-btn"
-                aria-label="LinkedIn Profile"
-                title="LinkedIn"
-              >
-                <i className="bi bi-linkedin"></i>
-              </a>
-
-              <a
-                href={`mailto:${PERSONAL_INFO.contact.email}`}
-                className="social-btn"
-                aria-label="Email Me"
-                title="Send Email"
-              >
-                <i className="bi bi-envelope-fill"></i>
-              </a>
-            </div>
-          </div>
-
-          {/* Right Column: Storytelling & Highlights */}
-          <div className="about-content reveal-on-scroll">
-            <span className="section-label light">
-              <i className="bi bi-person-badge"></i> ABOUT ME
-            </span>
-            <h2 className="section-title light">
-              Developer with Real <span className="about-br-desktop"><br /></span> Enterprise Experience
-            </h2>
-
-            <p className="about-story">
-              ผมเป็นนิสิตชั้นปีสุดท้าย สาขาวิทยาการคอมพิวเตอร์{" "}
-              <strong>มหาวิทยาลัยหอการค้าไทย (UTCC)</strong> ด้วยผลการเรียนสะสม{" "}
-              <strong>GPAX 3.52</strong> นอกเหนือจากหลักสูตรในมหาวิทยาลัย ผมได้ก้าวเข้าสู่วงการพัฒนาซอฟต์แวร์ระดับมืออาชีพอย่างจริงจังตั้งแต่ช่วงระหว่างเรียน ผ่านการฝึกงานใน Software House และการพัฒนาระบบจริงร่วมกับองค์กร
-            </p>
-
-            <p className="about-story">
-              มีประสบการณ์ตรงในการพัฒนาระบบระดับ Production ที่มีความสำคัญสูง (Mission-Critical) ทั้งแพลตฟอร์ม B2B CRM, ระบบสารสนเทศบริการภาครัฐ และแอปพลิเคชันทางการเงิน โดยมีความเชี่ยวชาญในการแปลงความต้องการทางธุรกิจที่ซับซ้อน (Business Workflows) สู่เว็บแอปพลิเคชัน Full-Stack ที่มีโครงสร้างที่เหมาะสม รองรับการขยายตัว และมี UX/UI ที่ใช้งานง่าย
-            </p>
-
-            {/* Highlights Grid */}
-            <div className="about-highlights-grid">
-              <div className="about-highlight-card">
-                <i className="bi bi-briefcase-fill"></i>
-                <div className="highlight-text">
-                  <h5>Software House Experience</h5>
-                  <p>ร่วมพัฒนาระบบ Production จริงทั้งระดับองค์กรและภาครัฐ</p>
+                {/* Main Photo Card */}
+                <div className="about-profile-card">
+                  <div className="about-profile-img-box">
+                    <img
+                      src={getAssetUrl(PERSONAL_INFO.contact.profileImg)}
+                      alt={PERSONAL_INFO.name}
+                      onError={(e) => handleImageError(e, PERSONAL_INFO.contact.altProfileImg)}
+                    />
+                  </div>
                 </div>
               </div>
 
-              <div className="about-highlight-card">
-                <i className="bi bi-mortarboard-fill"></i>
-                <div className="highlight-text">
-                  <h5>UTCC GPAX 3.52</h5>
-                  <p>พื้นฐานทางวิชาการ ทั้งด้าน Algorithms, Databases และ Software Engineering</p>
-                </div>
+              {/* Social Connect Icons */}
+              <div className="about-socials">
+                <a
+                  href={PERSONAL_INFO.contact.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="social-btn"
+                  aria-label="GitHub Profile"
+                  title="GitHub"
+                >
+                  <i className="bi bi-github"></i>
+                </a>
+
+                <a
+                  href={PERSONAL_INFO.contact.linkedin}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="social-btn"
+                  aria-label="LinkedIn Profile"
+                  title="LinkedIn"
+                >
+                  <i className="bi bi-linkedin"></i>
+                </a>
+
+                <a
+                  href={`mailto:${PERSONAL_INFO.contact.email}`}
+                  className="social-btn"
+                  aria-label="Email Me"
+                  title="Send Email"
+                >
+                  <i className="bi bi-envelope-fill"></i>
+                </a>
               </div>
             </div>
           </div>
